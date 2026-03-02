@@ -1,0 +1,982 @@
+/* AWS Management Console Style - Complete Overhaul */
+
+/* CSS Variables - AWS Console Color Theme */
+:root {
+    --navbar-bg: #232f3e;
+    --navbar-bg-dark: #1a242f;
+    --sidebar-bg: #232f3e;
+    --sidebar-hover: #37475a;
+    --sidebar-active: #1a242f;
+    --content-bg: #f2f3f3;
+    --content-white: #ffffff;
+    --text-primary: #16191f;
+    --text-secondary: #545b64;
+    --text-light: #ffffff;
+    --text-muted: #879596;
+    --border-color: #d5dbdb;
+    --aws-orange: #FF9900;
+    --aws-orange-hover: #ec7211;
+    --aws-blue: #0073bb;
+    --code-bg: #1b2028;
+    --code-header-bg: #252d38;
+    --success-green: #1d8102;
+    --transition-speed: 0.2s;
+    --sidebar-width: 220px;
+    --navbar-height: 50px;
+    --panel-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.12);
+    --panel-shadow-hover: 0 4px 6px rgba(0, 0, 0, 0.1), 0 2px 4px rgba(0, 0, 0, 0.08);
+}
+
+/* Reset & Base Styles */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: 14px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Amazon Ember', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background-color: var(--content-bg);
+    color: var(--text-primary);
+    line-height: 1.5;
+    overflow-x: hidden;
+}
+
+/* =============================================== */
+/* TOP NAVIGATION BAR - AWS STYLE */
+/* =============================================== */
+.top-navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--navbar-height);
+    background: linear-gradient(180deg, #232f3e 0%, #1a242f 100%);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    z-index: 1000;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.navbar-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.navbar-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--text-light);
+}
+
+.aws-logo {
+    flex-shrink: 0;
+}
+
+.navbar-brand {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    color: #ffffff;
+}
+
+/* Search Bar - AWS Style */
+.navbar-center {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    padding: 0 40px;
+    max-width: 600px;
+}
+
+.search-bar {
+    position: relative;
+    width: 100%;
+    max-width: 500px;
+}
+
+.search-bar input {
+    width: 100%;
+    padding: 8px 16px 8px 40px;
+    background-color: #37475a;
+    border: 1px solid #4a5b6e;
+    border-radius: 4px;
+    color: var(--text-light);
+    font-size: 13px;
+    transition: all var(--transition-speed) ease;
+}
+
+.search-bar input::placeholder {
+    color: #879596;
+}
+
+.search-bar input:focus {
+    outline: none;
+    background-color: #ffffff;
+    color: var(--text-primary);
+    border-color: var(--aws-orange);
+    box-shadow: 0 0 0 3px rgba(255, 153, 0, 0.15);
+}
+
+.search-bar input:focus::placeholder {
+    color: #879596;
+}
+
+.search-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    transition: all var(--transition-speed) ease;
+}
+
+.search-bar input:focus + .search-icon path,
+.search-bar:focus-within .search-icon path {
+    fill: #545b64;
+}
+
+/* Account Dropdown - AWS Style */
+.navbar-right {
+    display: flex;
+    align-items: center;
+}
+
+.account-dropdown {
+    position: relative;
+}
+
+.account-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    color: var(--text-light);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--transition-speed) ease;
+}
+
+.account-btn:hover {
+    background-color: var(--sidebar-hover);
+    border-color: #4a5b6e;
+}
+
+.account-name {
+    max-width: 200px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.dropdown-arrow {
+    transition: transform 0.25s ease;
+}
+
+.account-dropdown.open .dropdown-arrow {
+    transform: rotate(180deg);
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    width: 260px;
+    background-color: var(--content-white);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.25s ease;
+    z-index: 1001;
+}
+
+.account-dropdown.open .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.dropdown-header {
+    padding: 12px 16px;
+    background-color: #fafafa;
+    border-radius: 6px 6px 0 0;
+}
+
+.dropdown-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.dropdown-value {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-top: 4px;
+}
+
+.dropdown-divider {
+    height: 1px;
+    background-color: var(--border-color);
+}
+
+.dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 16px;
+    color: var(--text-primary);
+    text-decoration: none;
+    font-size: 13px;
+    transition: background-color var(--transition-speed) ease;
+}
+
+.dropdown-item:hover {
+    background-color: #f7f8fa;
+}
+
+.dropdown-item svg {
+    flex-shrink: 0;
+    color: var(--text-muted);
+}
+
+.dropdown-signout:hover {
+    background-color: #fff0f0;
+    color: #d13212;
+}
+
+.dropdown-signout:hover svg {
+    color: #d13212;
+}
+
+/* Menu Toggle Button (Mobile) */
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: space-around;
+    width: 24px;
+    height: 20px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+}
+
+.menu-toggle span {
+    width: 100%;
+    height: 2px;
+    background-color: var(--text-light);
+    border-radius: 2px;
+    transition: all var(--transition-speed) ease;
+}
+
+/* =============================================== */
+/* MAIN CONTAINER LAYOUT */
+/* =============================================== */
+.main-container {
+    display: flex;
+    margin-top: var(--navbar-height);
+    min-height: calc(100vh - var(--navbar-height));
+}
+
+/* =============================================== */
+/* SIDEBAR - AWS CONSOLE NAVIGATION */
+/* =============================================== */
+.sidebar {
+    position: fixed;
+    top: var(--navbar-height);
+    left: 0;
+    width: var(--sidebar-width);
+    height: calc(100vh - var(--navbar-height));
+    background-color: var(--sidebar-bg);
+    overflow-y: auto;
+    overflow-x: hidden;
+    z-index: 900;
+    transition: transform var(--transition-speed) ease;
+}
+
+.sidebar::-webkit-scrollbar {
+    width: 6px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+    background: var(--navbar-bg-dark);
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+    background: var(--sidebar-hover);
+    border-radius: 3px;
+}
+
+.sidebar-header {
+    padding: 16px 16px 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    margin-bottom: 8px;
+}
+
+.sidebar-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #879596;
+}
+
+.sidebar-nav {
+    padding: 4px 0;
+}
+
+.nav-menu {
+    list-style: none;
+}
+
+.nav-item {
+    margin: 2px 8px;
+}
+
+.nav-button {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: 10px 12px;
+    background: transparent;
+    border: none;
+    border-radius: 4px;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 14px;
+    font-weight: 400;
+    cursor: pointer;
+    transition: all var(--transition-speed) ease;
+    text-align: left;
+    gap: 10px;
+    overflow: hidden;
+}
+
+.nav-indicator {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 3px;
+    height: 0;
+    background-color: var(--aws-orange);
+    border-radius: 0 2px 2px 0;
+    transition: height 0.25s ease;
+}
+
+.nav-button:hover {
+    background-color: var(--sidebar-hover);
+}
+
+.nav-button:hover .nav-indicator {
+    height: 20px;
+}
+
+.nav-button.active {
+    background-color: rgba(255, 153, 0, 0.1);
+    color: #ffffff;
+    font-weight: 500;
+}
+
+.nav-button.active .nav-indicator {
+    height: 28px;
+}
+
+.nav-icon-svg {
+    flex-shrink: 0;
+    opacity: 0.7;
+}
+
+.nav-button:hover .nav-icon-svg,
+.nav-button.active .nav-icon-svg {
+    opacity: 1;
+}
+
+.nav-button.active .nav-icon-svg path {
+    fill: var(--aws-orange);
+}
+
+.nav-text {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Sidebar Overlay (Mobile) */
+.sidebar-overlay {
+    display: none;
+    position: fixed;
+    top: var(--navbar-height);
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 800;
+    opacity: 0;
+    transition: opacity var(--transition-speed) ease;
+}
+
+.sidebar-overlay.active {
+    display: block;
+    opacity: 1;
+}
+
+/* =============================================== */
+/* MAIN CONTENT PANEL - AWS WORKSPACE */
+/* =============================================== */
+.main-content {
+    flex: 1;
+    margin-left: var(--sidebar-width);
+    padding: 20px 28px 60px;
+    background-color: var(--content-bg);
+    min-height: calc(100vh - var(--navbar-height));
+}
+
+/* Breadcrumb Navigation */
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 0;
+    margin-bottom: 12px;
+}
+
+.breadcrumb-item {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.breadcrumb-current {
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.breadcrumb-separator {
+    flex-shrink: 0;
+}
+
+/* Content Header */
+.content-header {
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.content-header h1 {
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--text-primary);
+    letter-spacing: -0.3px;
+}
+
+/* Console Panel Wrapper */
+.console-panel {
+    background-color: var(--content-white);
+    border-radius: 8px;
+    box-shadow: var(--panel-shadow);
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+}
+
+.content-body {
+    padding: 28px;
+    min-height: 300px;
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.content-body.loading {
+    opacity: 0;
+    transform: translateY(8px);
+}
+
+/* =============================================== */
+/* STEP SECTIONS - AWS DOCUMENTATION STYLE */
+/* =============================================== */
+.steps-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.step {
+    padding: 20px 24px;
+    background-color: #fafbfc;
+    border: 1px solid #e8ebee;
+    border-radius: 6px;
+    margin-bottom: 16px;
+    transition: all 0.2s ease;
+}
+
+.step:hover {
+    background-color: #f5f7f9;
+    border-color: #d5dbdb;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+}
+
+.step:last-child {
+    margin-bottom: 0;
+}
+
+.step-instruction {
+    font-size: 14px;
+    line-height: 1.75;
+    color: var(--text-primary);
+}
+
+.step-instruction p {
+    margin-bottom: 12px;
+}
+
+.step-instruction p:last-child {
+    margin-bottom: 0;
+}
+
+.step-instruction strong {
+    font-weight: 600;
+    color: #16191f;
+}
+
+.step-instruction h2 {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--aws-orange);
+}
+
+.step-instruction h3 {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+}
+
+.step-instruction ul,
+.step-instruction ol {
+    margin: 12px 0;
+    padding-left: 24px;
+}
+
+.step-instruction li {
+    margin-bottom: 8px;
+}
+
+.step-instruction code {
+    background-color: #f1f3f5;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+    font-size: 13px;
+    color: #d63384;
+}
+
+/* =============================================== */
+/* CODE BLOCKS - AWS DOCUMENTATION STYLE */
+/* =============================================== */
+.code-block {
+    background-color: var(--code-bg);
+    border-radius: 8px;
+    margin: 16px 0;
+    overflow: hidden;
+    font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    border: 1px solid #2d3748;
+    transition: box-shadow 0.2s ease;
+}
+
+.code-block:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.code-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 16px;
+    background-color: var(--code-header-bg);
+    border-bottom: 1px solid #3d4a5c;
+}
+
+.code-language {
+    color: #8b9aab;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.copy-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background-color: transparent;
+    border: 1px solid #4a5b6e;
+    color: #a0aec0;
+    padding: 5px 14px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--transition-speed) ease;
+}
+
+.copy-btn:hover {
+    background-color: var(--sidebar-hover);
+    border-color: #6b7a8c;
+    color: var(--text-light);
+}
+
+.copy-btn.copied {
+    background-color: var(--success-green);
+    border-color: var(--success-green);
+    color: var(--text-light);
+}
+
+.copy-btn .copy-icon {
+    transition: transform 0.2s ease;
+}
+
+.copy-btn:hover .copy-icon {
+    transform: scale(1.1);
+}
+
+.code-block pre {
+    margin: 0;
+    padding: 18px 20px;
+    overflow-x: auto;
+}
+
+.code-block code {
+    color: #e2e8f0;
+    font-size: 13px;
+    line-height: 1.7;
+    white-space: pre;
+}
+
+/* =============================================== */
+/* FOOTER - AWS STYLE */
+/* =============================================== */
+.aws-footer {
+    position: fixed;
+    bottom: 0;
+    left: var(--sidebar-width);
+    right: 0;
+    padding: 10px 28px;
+    background-color: #fafbfc;
+    border-top: 1px solid var(--border-color);
+    font-size: 11px;
+    color: var(--text-muted);
+    z-index: 100;
+}
+
+/* =============================================== */
+/* LOADING SHIMMER EFFECT */
+/* =============================================== */
+@keyframes shimmer {
+    0% {
+        background-position: -200% 0;
+    }
+    100% {
+        background-position: 200% 0;
+    }
+}
+
+.loading-shimmer {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e8e8e8 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+}
+
+/* =============================================== */
+/* ANIMATIONS */
+/* =============================================== */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.step {
+    animation: fadeIn 0.3s ease forwards;
+}
+
+.step:nth-child(1) { animation-delay: 0s; }
+.step:nth-child(2) { animation-delay: 0.05s; }
+.step:nth-child(3) { animation-delay: 0.1s; }
+.step:nth-child(4) { animation-delay: 0.15s; }
+.step:nth-child(5) { animation-delay: 0.2s; }
+.step:nth-child(6) { animation-delay: 0.25s; }
+.step:nth-child(7) { animation-delay: 0.3s; }
+.step:nth-child(8) { animation-delay: 0.35s; }
+
+/* =============================================== */
+/* TOOLTIPS */
+/* =============================================== */
+[data-tooltip] {
+    position: relative;
+}
+
+[data-tooltip]::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 6px 12px;
+    background-color: #1a242f;
+    color: #ffffff;
+    font-size: 12px;
+    white-space: nowrap;
+    border-radius: 4px;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.2s ease;
+    z-index: 1002;
+}
+
+[data-tooltip]:hover::after {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* =============================================== */
+/* SCROLLBAR STYLING */
+/* =============================================== */
+.main-content::-webkit-scrollbar,
+.content-body::-webkit-scrollbar {
+    width: 8px;
+}
+
+.main-content::-webkit-scrollbar-track,
+.content-body::-webkit-scrollbar-track {
+    background: var(--content-bg);
+}
+
+.main-content::-webkit-scrollbar-thumb,
+.content-body::-webkit-scrollbar-thumb {
+    background: #c5cbcf;
+    border-radius: 4px;
+}
+
+.main-content::-webkit-scrollbar-thumb:hover,
+.content-body::-webkit-scrollbar-thumb:hover {
+    background: #a0a8ad;
+}
+
+/* =============================================== */
+/* MOBILE RESPONSIVE STYLES */
+/* =============================================== */
+@media screen and (max-width: 768px) {
+    .menu-toggle {
+        display: flex;
+    }
+
+    .navbar-brand {
+        display: none;
+    }
+
+    .navbar-title::after {
+        content: 'AWS Console';
+        font-size: 14px;
+        font-weight: 600;
+        color: #ffffff;
+    }
+
+    .navbar-center {
+        display: none;
+    }
+
+    .account-name {
+        display: none;
+    }
+
+    .sidebar {
+        transform: translateX(-100%);
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 16px;
+        padding-bottom: 60px;
+    }
+
+    .aws-footer {
+        left: 0;
+    }
+
+    .content-body {
+        padding: 20px;
+    }
+
+    .content-header h1 {
+        font-size: 18px;
+    }
+
+    .step {
+        padding: 16px;
+    }
+
+    .code-block pre {
+        padding: 14px;
+    }
+
+    .code-block code {
+        font-size: 12px;
+    }
+
+    .breadcrumb {
+        display: none;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .navbar-title::after {
+        content: 'AWS';
+    }
+
+    .content-body {
+        padding: 16px;
+    }
+
+    .step {
+        padding: 14px;
+    }
+}
+
+/* Tablet Responsive */
+@media screen and (min-width: 769px) and (max-width: 1024px) {
+    :root {
+        --sidebar-width: 200px;
+    }
+
+    .nav-button {
+        padding: 9px 10px;
+        font-size: 13px;
+    }
+
+    .main-content {
+        padding: 20px;
+        padding-bottom: 60px;
+    }
+
+    .navbar-center {
+        padding: 0 20px;
+    }
+}
+
+/* =============================================== */
+/* PRINT STYLES */
+/* =============================================== */
+@media print {
+    .top-navbar,
+    .sidebar,
+    .menu-toggle,
+    .copy-btn,
+    .breadcrumb,
+    .aws-footer {
+        display: none !important;
+    }
+
+    .main-content {
+        margin: 0;
+        padding: 0;
+    }
+
+    .console-panel {
+        border: none;
+        box-shadow: none;
+    }
+
+    .content-body {
+        padding: 0;
+    }
+
+    .step {
+        break-inside: avoid;
+        border: 1px solid #ddd;
+        margin-bottom: 10px;
+    }
+
+    .code-block {
+        break-inside: avoid;
+    }
+}
+
+/* =============================================== */
+/* FOCUS STATES FOR ACCESSIBILITY */
+/* =============================================== */
+.nav-button:focus,
+.copy-btn:focus,
+.account-btn:focus,
+.search-bar input:focus {
+    outline: 2px solid var(--aws-orange);
+    outline-offset: 2px;
+}
+
+.nav-button:focus:not(:focus-visible),
+.copy-btn:focus:not(:focus-visible),
+.account-btn:focus:not(:focus-visible) {
+    outline: none;
+}
+
+/* =============================================== */
+/* UTILITY CLASSES */
+/* =============================================== */
+.text-muted { color: var(--text-muted); }
+.text-primary { color: var(--text-primary); }
+.text-secondary { color: var(--text-secondary); }
+.text-orange { color: var(--aws-orange); }
+
+.mt-1 { margin-top: 8px; }
+.mt-2 { margin-top: 16px; }
+.mt-3 { margin-top: 24px; }
+.mb-1 { margin-bottom: 8px; }
+.mb-2 { margin-bottom: 16px; }
+.mb-3 { margin-bottom: 24px; }
+.p-1 { padding: 8px; }
+.p-2 { padding: 16px; }
+.p-3 { padding: 24px; }
