@@ -3084,6 +3084,10 @@ const sidebarOverlay = document.getElementById('sidebarOverlay');
 const contentTitle = document.getElementById('contentTitle');
 const contentBody = document.getElementById('contentBody');
 const navButtons = document.querySelectorAll('.nav-button');
+const sidebarToggleBtn = document.getElementById('sidebarToggleBtn');
+const sidebarCollapseBtn = document.getElementById('sidebarCollapseBtn');
+const mainContent = document.getElementById('mainContent');
+const awsFooter = document.querySelector('.aws-footer');
 
 // Toggle sidebar on mobile
 menuToggle.addEventListener('click', () => {
@@ -3098,6 +3102,180 @@ sidebarOverlay.addEventListener('click', () => {
     sidebarOverlay.classList.remove('active');
     document.body.classList.remove('sidebar-open');
 });
+
+// Sidebar toggle/collapse functionality (Desktop)
+function toggleSidebar() {
+    sidebar.classList.toggle('collapsed');
+    mainContent.classList.toggle('sidebar-collapsed');
+    if (awsFooter) {
+        awsFooter.classList.toggle('sidebar-collapsed');
+    }
+    // Save preference to localStorage
+    const isCollapsed = sidebar.classList.contains('collapsed');
+    localStorage.setItem('sidebarCollapsed', isCollapsed);
+}
+
+// Sidebar toggle button in navbar
+if (sidebarToggleBtn) {
+    sidebarToggleBtn.addEventListener('click', toggleSidebar);
+}
+
+// Sidebar collapse button inside sidebar
+if (sidebarCollapseBtn) {
+    sidebarCollapseBtn.addEventListener('click', toggleSidebar);
+}
+
+// Restore sidebar state from localStorage
+function restoreSidebarState() {
+    const isCollapsed = localStorage.getItem('sidebarCollapsed') === 'true';
+    if (isCollapsed && window.innerWidth > 768) {
+        sidebar.classList.add('collapsed');
+        mainContent.classList.add('sidebar-collapsed');
+        if (awsFooter) {
+            awsFooter.classList.add('sidebar-collapsed');
+        }
+    }
+}
+
+// Search bar functionality (navbar only)
+function initializeContentSearch() {
+    const navSearchInput = document.getElementById('searchInput');
+    const searchBar = document.getElementById('navSearchBar');
+    
+    if (!navSearchInput || !searchBar) return;
+
+    // Create search results dropdown
+    let searchResultsDropdown = document.getElementById('navSearchResults');
+    if (!searchResultsDropdown) {
+        searchResultsDropdown = document.createElement('div');
+        searchResultsDropdown.id = 'navSearchResults';
+        searchResultsDropdown.className = 'nav-search-results-dropdown';
+        searchBar.appendChild(searchResultsDropdown);
+    }
+
+    // Search functionality
+    function performSearch(query) {
+        if (!query.trim()) {
+            searchResultsDropdown.classList.remove('active');
+            searchResultsDropdown.innerHTML = '';
+            return;
+        }
+
+        const results = [];
+        const queryLower = query.toLowerCase();
+
+        // Search through all skills
+        for (const [skillNum, skill] of Object.entries(skillData)) {
+            // Search in title
+            if (skill.title.toLowerCase().includes(queryLower)) {
+                results.push({
+                    type: 'skill',
+                    skillNum,
+                    title: skill.title,
+                    match: 'title'
+                });
+            }
+            
+            // Search in steps
+            skill.steps.forEach((step, stepIndex) => {
+                if (step.instruction && step.instruction.toLowerCase().includes(queryLower)) {
+                    // Extract a snippet around the match
+                    const plainText = step.instruction.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+                    const matchIndex = plainText.toLowerCase().indexOf(queryLower);
+                    const start = Math.max(0, matchIndex - 30);
+                    const end = Math.min(plainText.length, matchIndex + query.length + 50);
+                    const snippet = (start > 0 ? '...' : '') + plainText.substring(start, end) + (end < plainText.length ? '...' : '');
+                    
+                    results.push({
+                        type: 'step',
+                        skillNum,
+                        stepIndex,
+                        title: skill.title,
+                        snippet: snippet,
+                        match: 'content'
+                    });
+                }
+                
+                if (step.code && step.code.toLowerCase().includes(queryLower)) {
+                    results.push({
+                        type: 'code',
+                        skillNum,
+                        stepIndex,
+                        title: skill.title,
+                        code: step.code,
+                        match: 'code'
+                    });
+                }
+            });
+        }
+
+        // Display results
+        if (results.length > 0) {
+            const uniqueResults = results.slice(0, 8); // Limit to 8 results
+            let html = '';
+            
+            uniqueResults.forEach(result => {
+                html += `<div class="nav-search-result-item" data-skill="${result.skillNum}">`;
+                html += `<div class="nav-search-result-title">Skill ${result.skillNum}: ${result.title}</div>`;
+                
+                if (result.snippet) {
+                    html += `<div class="nav-search-result-snippet">${result.snippet}</div>`;
+                } else if (result.code) {
+                    html += `<div class="nav-search-result-code">${result.code}</div>`;
+                } else if (result.match === 'title') {
+                    html += `<div class="nav-search-result-meta">Matches skill title</div>`;
+                }
+                
+                html += `</div>`;
+            });
+            
+            searchResultsDropdown.innerHTML = html;
+            searchResultsDropdown.classList.add('active');
+            
+            // Add click handlers to results
+            searchResultsDropdown.querySelectorAll('.nav-search-result-item').forEach(item => {
+                item.addEventListener('click', () => {
+                    const skillNum = item.dataset.skill;
+                    loadSkillContent(skillNum);
+                    searchResultsDropdown.classList.remove('active');
+                    navSearchInput.value = '';
+                    navSearchInput.blur();
+                });
+            });
+        } else {
+            searchResultsDropdown.innerHTML = `<div class="nav-search-result-item nav-search-no-result">No results found for "${query}"</div>`;
+            searchResultsDropdown.classList.add('active');
+        }
+    }
+
+    // Input event listener
+    navSearchInput.addEventListener('input', (e) => {
+        performSearch(e.target.value);
+    });
+
+    // Close dropdown when clicking outside
+    document.addEventListener('click', (e) => {
+        if (!e.target.closest('.search-bar')) {
+            searchResultsDropdown.classList.remove('active');
+        }
+    });
+
+    // Close on Escape
+    navSearchInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            searchResultsDropdown.classList.remove('active');
+            navSearchInput.blur();
+        }
+    });
+
+    // Keyboard shortcut Alt+S to focus search
+    document.addEventListener('keydown', (e) => {
+        if (e.altKey && e.key.toLowerCase() === 's') {
+            e.preventDefault();
+            navSearchInput.focus();
+        }
+    });
+}
 
 // Escape HTML to prevent XSS
 function escapeHtml(text) {
@@ -3269,7 +3447,35 @@ window.createCodeBlock = createCodeBlock;
 window.loadSkillContent = loadSkillContent;
 
 // Load initial content
+// Create favicon with white background
+function createFaviconWithBackground() {
+    const canvas = document.createElement('canvas');
+    canvas.width = 32;
+    canvas.height = 32;
+    const ctx = canvas.getContext('2d');
+    
+    // Draw white circular background
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath();
+    ctx.arc(16, 16, 16, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Load and draw logo
+    const img = new Image();
+    img.onload = function() {
+        ctx.drawImage(img, 4, 4, 24, 24);
+        const link = document.querySelector("link[rel='icon']");
+        if (link) {
+            link.href = canvas.toDataURL('image/png');
+        }
+    };
+    img.src = 'logo.png';
+}
+
 document.addEventListener('DOMContentLoaded', () => {
+    createFaviconWithBackground();
     loadSkillContent(1);
     initializeAccountDropdown();
+    restoreSidebarState();
+    initializeContentSearch();
 });
