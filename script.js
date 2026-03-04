@@ -3472,10 +3472,62 @@ function createFaviconWithBackground() {
     img.src = 'logo.png';
 }
 
+// Editable account name functionality
+function initializeEditableName() {
+    const accountName = document.getElementById('accountName');
+    if (!accountName) return;
+    
+    // Load saved name from localStorage
+    const savedName = localStorage.getItem('accountName');
+    if (savedName) {
+        accountName.textContent = savedName;
+    }
+    
+    // Handle click to edit
+    accountName.addEventListener('click', (e) => {
+        e.stopPropagation(); // Prevent dropdown from toggling
+        
+        const currentName = accountName.textContent;
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.value = currentName;
+        input.className = 'account-name-input';
+        
+        // Replace span with input
+        accountName.style.display = 'none';
+        accountName.parentNode.insertBefore(input, accountName);
+        input.focus();
+        input.select();
+        
+        // Save on blur or Enter
+        function saveName() {
+            const newName = input.value.trim() || 'User';
+            accountName.textContent = newName;
+            localStorage.setItem('accountName', newName);
+            input.remove();
+            accountName.style.display = '';
+        }
+        
+        input.addEventListener('blur', saveName);
+        input.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                saveName();
+            } else if (e.key === 'Escape') {
+                input.remove();
+                accountName.style.display = '';
+            }
+        });
+        
+        // Prevent click from triggering parent button
+        input.addEventListener('click', (e) => e.stopPropagation());
+    });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     createFaviconWithBackground();
     loadSkillContent(1);
     initializeAccountDropdown();
     restoreSidebarState();
     initializeContentSearch();
+    initializeEditableName();
 });
