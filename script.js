@@ -3,2386 +3,2803 @@
 // Each step has: instruction (text/HTML), code (optional), codeLanguage (optional)
 
 const skill1 = {
-    title: 'Skill 1 — Create AWS Budget with Cost Alerts',
+    title: 'Practical 1 — Create CloudWatch Billing Alarm and Identity and Access Management (IAM)',
     steps: [
         {
             instruction: `
                 <h3>Objective</h3>
-                <p>Create a budget in AWS to monitor spending and receive email alerts when the spending limit is reached.</p>
+                <p>In this experiment you will:</p>
+                <ol>
+                    <li>Configure billing preferences.</li>
+                    <li>Create a CloudWatch billing alarm.</li>
+                    <li>Create a new IAM user.</li>
+                </ol>
             `
         },
         {
             instruction: `
-                <h2>PART 1: Open AWS Website</h2>
-                <h3>Step 1: Open Browser</h3>
-                <p>Turn on your laptop.</p>
-                <p>Open <strong>Google Chrome</strong> (or any internet browser).</p>
-                <p>Click on the address bar at the top.</p>
-            `
-        },
-        {
-            instruction: `
-                <h3>Step 2: Open AWS Website</h3>
-                <p>Type:</p>
+                <h2>PART 1 — Login to AWS Console</h2>
+                <h3>Step 1: Open AWS Login Page</h3>
+                <ol>
+                    <li>Open Google Chrome on your laptop.</li>
+                    <li>In the browser address bar type:</li>
+                </ol>
             `,
             code: 'https://aws.amazon.com',
             codeLanguage: ''
         },
         {
             instruction: `
-                <p>Press <strong>Enter</strong> on your keyboard.</p>
-                <p>Wait for the AWS homepage to load.</p>
+                <ol start="3">
+                    <li>Press <strong>Enter</strong>.</li>
+                </ol>
+                <p>You will see the AWS homepage.</p>
+                <ol start="4">
+                    <li>In the top right corner click <strong>Sign In</strong>.</li>
+                    <li>Click <strong>Sign in to Console</strong>.</li>
+                </ol>
             `
         },
         {
             instruction: `
-                <h2>PART 2: Login to AWS Console</h2>
-                <h3>Step 3: Click Sign In</h3>
-                <p>Look at the top right corner of the page.</p>
-                <p>You will see a button named <strong>Sign In</strong>.</p>
-                <p>Click <strong>Sign In</strong>.</p>
+                <h3>Step 2: Login using Root User</h3>
+                <ol>
+                    <li>Select <strong>Root user</strong> option.</li>
+                    <li>Enter the root email address.</li>
+                    <li>Click <strong>Next</strong>.</li>
+                    <li>Enter the password.</li>
+                    <li>Click <strong>Sign in</strong>.</li>
+                </ol>
+                <p>If MFA (Multi Factor Authentication) is enabled:</p>
+                <ol>
+                    <li>You will see a message saying <strong>Additional verification required</strong>.</li>
+                    <li>Enter the MFA code from your authentication device.</li>
+                    <li>Click <strong>Sign in</strong> again.</li>
+                </ol>
+                <p>You will now see the <strong>AWS Console Home Page</strong>.</p>
             `
         },
         {
             instruction: `
-                <h3>Step 4: Open Console Login</h3>
-                <p>After clicking Sign In, you will see options.</p>
-                <p>Click <strong>Sign in to Console</strong>.</p>
-            `
-        },
-        {
-            instruction: `
-                <h3>Step 5: Choose Login Type</h3>
-                <p>You will see options like <strong>Root user</strong> and <strong>IAM user</strong>.</p>
-                <p>Click <strong>Root user</strong>.</p>
-            `
-        },
-        {
-            instruction: `
-                <h3>Step 6: Enter Email</h3>
-                <p>Click inside the email box.</p>
-                <p>Type your AWS registered email address.</p>
-                <p>Click <strong>Next</strong>.</p>
-            `
-        },
-        {
-            instruction: `
-                <h3>Step 7: Enter Password</h3>
-                <p>Click inside the password box.</p>
-                <p>Type your password.</p>
-                <p>Click <strong>Sign in</strong>.</p>
-                <p>If OTP verification appears, enter the code.</p>
-                <p>✅ You are now logged into AWS.</p>
-            `
-        },
-        {
-            instruction: `
-                <h2>PART 3: Confirm AWS Console Home</h2>
-                <h3>Step 8: Verify Login</h3>
-                <p>After login, you will see:</p>
-                <p>✔ search bar at top</p>
-                <p>✔ services icons</p>
-                <p>✔ account name at top right</p>
-                <p>This means you are on the <strong>AWS Console Home</strong>.</p>
-            `
-        },
-        {
-            instruction: `
-                <h2>PART 4: Open Billing Dashboard</h2>
-                <h3>Step 9: Go to Top Right Corner</h3>
-                <p>Move your mouse to the top right corner.</p>
-                <p>You will see your account name.</p>
-            `
-        },
-        {
-            instruction: `
-                <h3>Step 10: Open Billing & Cost Management</h3>
-                <p>Click your <strong>account name</strong>.</p>
-                <p>A dropdown menu opens.</p>
-                <p>Click <strong>Billing and Cost Management</strong>.</p>
-                <p>👉 Wait for the billing dashboard to open.</p>
-            `
-        },
-        {
-            instruction: `
-                <h2>PART 5: Open Budgets Section</h2>
-                <h3>Step 11: Locate Left Menu</h3>
-                <p>Look at the left side of the screen.</p>
-                <p>You will see a vertical menu.</p>
-            `
-        },
-        {
-            instruction: `
-                <h3>Step 12: Click Budgets</h3>
-                <p>Scroll down in the left menu if needed.</p>
-                <p>Find <strong>Budgets</strong>.</p>
-                <p>Click <strong>Budgets</strong>.</p>
-            `
-        },
-        {
-            instruction: `
-                <h3>Step 13: Start Budget Creation</h3>
-                <p>On the budgets page, click <strong>Create budget</strong>.</p>
-                <p>Wait for the setup page to open.</p>
-            `
-        },
-        {
-            instruction: `
-                <h2>PART 6: Choose Budget Type</h2>
-                <h3>Step 14: Select Cost Budget</h3>
-                <p>You will see budget types.</p>
-                <p>Click <strong>Cost budget</strong>.</p>
-                <p>Click <strong>Next</strong>.</p>
-            `
-        },
-        {
-            instruction: `
-                <h2>PART 7: Enter Budget Details</h2>
-                <h3>Step 15: Fill Budget Information</h3>
-                <p>Type the following:</p>
-                <ul>
-                    <li><strong>Budget name</strong> → <code>Monthly-Cost-Budget</code></li>
-                    <li><strong>Period</strong> → <code>Monthly</code></li>
-                    <li><strong>Budget amount</strong> → enter a small amount (example: 2 USD)</li>
-                    <li><strong>Budget scope</strong> → <code>All AWS Services</code></li>
-                </ul>
-            `
-        },
-        {
-            instruction: `
-                <h3>Step 16: Continue</h3>
-                <p>After filling details, click <strong>Next</strong>.</p>
-            `
-        },
-        {
-            instruction: `
-                <h2>PART 8: Add Alert Notification</h2>
-                <h3>Step 17: Add Alert Threshold</h3>
-                <p>Click <strong>Add alert threshold</strong>.</p>
-            `
-        },
-        {
-            instruction: `
-                <h3>Step 18: Enter Alert Amount</h3>
-                <p>Enter a threshold value.</p>
-                <p>This value triggers alert emails.</p>
-            `
-        },
-        {
-            instruction: `
-                <h3>Step 19: Enter Email Address</h3>
-                <p>Select notification type → <strong>Email</strong>.</p>
-                <p>Enter your email address carefully.</p>
-            `
-        },
-        {
-            instruction: `
-                <h3>Step 20: Continue</h3>
-                <p>Click <strong>Next</strong>.</p>
-            `
-        },
-        {
-            instruction: `
-                <h2>PART 9: Review and Create Budget</h2>
-                <h3>Step 21: Review Details</h3>
-                <p>Check all entered details.</p>
-                <p>Make sure email and budget amount are correct.</p>
-            `
-        },
-        {
-            instruction: `
-                <h3>Step 22: Create Budget</h3>
-                <p>Click <strong>Create budget</strong>.</p>
-                <p>Wait a few seconds.</p>
-            `
-        },
-        {
-            instruction: `
-                <h2>PART 10: Confirm Budget Creation</h2>
-                <h3>Step 23: Verify Budget</h3>
-                <p>You will return to the budgets dashboard.</p>
-                <p>You will see your new budget listed.</p>
-                <p>Status will show <strong>Active</strong>.</p>
-            `
-        },
-        {
-            instruction: `
-                <h2>PART 11: Confirm Email Alerts</h2>
-                <h3>Step 24: Alert Function</h3>
-                <p>When your AWS usage reaches the threshold:</p>
-                <p>✔ AWS will automatically send an email alert.</p>
-            `
-        },
-        {
-            instruction: `
-                <h2>RESULT</h2>
-                <p><strong>AWS budget successfully created and email alerts enabled.</strong></p>
-            `
-        }
-    ]
-};
-
-const skill2 = {
-    title: 'Skill 2 — Create an IAM User and Attach a Custom Policy',
-    steps: [
-        {
-            instruction: `
-                <h3>Objective</h3>
-                <p>Create a new IAM user so another person can log in to AWS, and attach a custom policy to control what that user is allowed to access.</p>
-            `
-        },
-        {
-            instruction: `
-                <h2>PART 1: Open AWS Website</h2>
-                <h3>Step 1: Turn on Laptop & Open Browser</h3>
-                <p>Turn on your laptop.</p>
-                <p>Open <strong>Google Chrome</strong> (recommended).</p>
-                <p>Wait until the browser opens.</p>
-            `
-        },
-        {
-            instruction: `
-                <h3>Step 2: Open AWS Website</h3>
-                <p>Click the address bar at the top.</p>
-                <p>Type:</p>
+                <h2>PART 2 — Configure Billing Preferences</h2>
+                <h3>Step 3: Open Billing and Cost Management</h3>
+                <ol>
+                    <li>At the top of the AWS console you will see a search bar.</li>
+                    <li>Click inside the search bar.</li>
+                    <li>Type:</li>
+                </ol>
             `,
-            code: 'https://aws.amazon.com',
+            code: 'Billing and Cost Management',
             codeLanguage: ''
         },
         {
             instruction: `
-                <p>Press <strong>Enter</strong>.</p>
-                <p>Wait for the AWS homepage to load.</p>
+                <ol start="4">
+                    <li>From the dropdown results select <strong>Billing and Cost Management</strong>.</li>
+                </ol>
+                <p>The billing dashboard will open.</p>
             `
         },
         {
             instruction: `
-                <h2>PART 2: Login to AWS Console</h2>
-                <h3>Step 3: Click Sign In</h3>
-                <p>Look at the top right corner of the AWS homepage.</p>
-                <p>Click <strong>Sign In</strong>.</p>
+                <h3>Step 4: Set Invoice Delivery Preferences</h3>
+                <ol>
+                    <li>Look at the left side navigation panel.</li>
+                    <li>You will see several billing options.</li>
+                </ol>
+                <p>Click <strong>Billing Preferences</strong>.</p>
+                <ol start="3">
+                    <li>Scroll slightly down until you see <strong>Invoice delivery preferences</strong>.</li>
+                    <li>Click the <strong>Edit</strong> button.</li>
+                    <li>Enter the email address where you want to receive invoices.</li>
+                    <li>Click <strong>Update</strong>.</li>
+                </ol>
+                <p>You will see a confirmation message:</p>
+                <p><em>"Your invoice delivery preferences were updated successfully".</em></p>
             `
         },
         {
             instruction: `
-                <h3>Step 4: Open Console Login</h3>
-                <p>After clicking Sign In, you will see options.</p>
-                <p>Click <strong>Sign in to Console</strong>.</p>
+                <h2>PART 3 — Configure Billing Alerts</h2>
+                <h3>Step 5: Set Alert Preferences</h3>
+                <ol>
+                    <li>In the same billing section look for <strong>Alert Preferences</strong>.</li>
+                    <li>Click <strong>Edit</strong>.</li>
+                    <li>Enter your email address for receiving billing alerts.</li>
+                    <li>Click <strong>Update</strong>.</li>
+                </ol>
+                <p>You will see a confirmation message saying:</p>
+                <p><em>"Your alert preferences were updated successfully".</em></p>
+                <p>You will also receive an email notification.</p>
             `
         },
         {
             instruction: `
-                <h3>Step 5: Choose Login Type</h3>
-                <p>Select <strong>Root user</strong>.</p>
-                <p>Click inside the email box.</p>
-                <p>Enter your AWS registered email.</p>
+                <h2>PART 4 — Create CloudWatch Billing Alarm</h2>
+                <h3>Step 6: Open CloudWatch Service</h3>
+                <ol>
+                    <li>At the top search bar type:</li>
+                </ol>
+            `,
+            code: 'CloudWatch',
+            codeLanguage: ''
+        },
+        {
+            instruction: `
+                <ol start="2">
+                    <li>Click <strong>CloudWatch</strong> service.</li>
+                </ol>
+                <p>CloudWatch dashboard will open.</p>
+            `
+        },
+        {
+            instruction: `
+                <h3>Step 7: Navigate to Alarms</h3>
+                <ol>
+                    <li>In the left side menu click <strong>Alarms</strong>.</li>
+                    <li>Then click <strong>All alarms</strong>.</li>
+                    <li>Click the <strong>Create alarm</strong> button.</li>
+                </ol>
+            `
+        },
+        {
+            instruction: `
+                <h3>Step 8: Select Metric</h3>
+                <ol>
+                    <li>Click <strong>Select metric</strong>.</li>
+                    <li>Choose <strong>Usage</strong>.</li>
+                    <li>Click <strong>By AWS Resource</strong>.</li>
+                </ol>
+                <p>You will now see many AWS service metrics.</p>
+                <ol start="4">
+                    <li>In the search box type:</li>
+                </ol>
+            `,
+            code: 'EC2',
+            codeLanguage: ''
+        },
+        {
+            instruction: `
+                <ol start="5">
+                    <li>Select any EC2 metric.</li>
+                    <li>Click <strong>Select metric</strong>.</li>
+                </ol>
+            `
+        },
+        {
+            instruction: `
+                <h3>Step 9: Configure Alarm Conditions</h3>
+                <p>Scroll down to the <strong>Conditions</strong> section.</p>
+                <ol>
+                    <li>Threshold Type ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢ Select <strong>Static</strong>.</li>
+                    <li>Condition ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢ Select <strong>Greater/Equal</strong>.</li>
+                </ol>
+                <p>Set the threshold value:</p>
+            `,
+            code: '10',
+            codeLanguage: ''
+        },
+        {
+            instruction: `
+                <p>You will see a graph showing the threshold line at 10.</p>
                 <p>Click <strong>Next</strong>.</p>
             `
         },
         {
             instruction: `
-                <h3>Step 6: Enter Password</h3>
-                <p>Enter your password.</p>
-                <p>Click <strong>Sign in</strong>.</p>
-                <p>If verification code (OTP) appears → enter it.</p>
-                <p>✅ You are now logged into AWS.</p>
+                <h3>Step 10: Configure Notifications</h3>
+                <ol>
+                    <li>Choose <strong>Create new topic</strong>.</li>
+                </ol>
+                <p>Enter topic name:</p>
+            `,
+            code: 'BillingAlertTopic',
+            codeLanguage: ''
+        },
+        {
+            instruction: `
+                <ol start="2">
+                    <li>Enter your email address.</li>
+                    <li>Click <strong>Create topic</strong>.</li>
+                </ol>
+                <p>Scroll down and click <strong>Next</strong>.</p>
             `
         },
         {
             instruction: `
-                <h2>PART 3: Confirm AWS Console Home</h2>
-                <h3>Step 7: Verify Console Screen</h3>
-                <p>After login you will see:</p>
-                <p>✔ search bar at top</p>
-                <p>✔ many AWS services</p>
-                <p>✔ account name at top right</p>
-                <p>This confirms you are inside <strong>AWS Console</strong>.</p>
+                <h3>Step 11: Configure Alarm Details</h3>
+                <p>Alarm Name:</p>
+            `,
+            code: 'A1',
+            codeLanguage: ''
+        },
+        {
+            instruction: `
+                <p>Description:</p>
+            `,
+            code: 'GET BUDGET COST',
+            codeLanguage: ''
+        },
+        {
+            instruction: `
+                <p>Click <strong>Next</strong>.</p>
             `
         },
         {
             instruction: `
-                <h2>PART 4: Open IAM Service</h2>
-                <p>IAM controls who can access AWS and what they can do.</p>
-                <h3>Step 8: Use Search Bar</h3>
-                <p>Move your mouse to the top search bar.</p>
-                <p>Click inside the search bar.</p>
+                <h3>Step 12: Create Alarm</h3>
+                <p>Scroll down and click <strong>Create alarm</strong>.</p>
+                <p>The alarm <strong>A1</strong> will be created successfully.</p>
             `
         },
         {
             instruction: `
-                <h3>Step 9: Search IAM</h3>
-                <p>Type:</p>
+                <h2>PART 5 — Confirm Email Subscription</h2>
+                <p>Amazon will not send notifications until email subscription is confirmed.</p>
+                <ol>
+                    <li>Open your Gmail account.</li>
+                    <li>Look for an email with subject:</li>
+                </ol>
+            `,
+            code: 'AWS Notification ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“ Subscription Confirmation',
+            codeLanguage: ''
+        },
+        {
+            instruction: `
+                <ol start="3">
+                    <li>Open the email.</li>
+                    <li>Click <strong>Confirm Subscription</strong>.</li>
+                </ol>
+                <p>Your billing alarm notification system is now active.</p>
+            `
+        },
+        {
+            instruction: `
+                <h2>PART 6 — Create IAM User</h2>
+                <h3>Step 13: Open IAM Service</h3>
+                <ol>
+                    <li>Go back to the AWS Console Home.</li>
+                    <li>Click the top search bar.</li>
+                    <li>Type:</li>
+                </ol>
             `,
             code: 'IAM',
             codeLanguage: ''
         },
         {
             instruction: `
-                <p>In results, click:</p>
-                <p><strong>IAM (Identity and Access Management)</strong></p>
-                <p>👉 IAM dashboard opens.</p>
+                <ol start="4">
+                    <li>Click <strong>IAM</strong>.</li>
+                </ol>
+                <p>IAM dashboard will open.</p>
             `
         },
         {
             instruction: `
-                <h2>PART 5: Create IAM User</h2>
-                <p>IAM user allows another person to login without using root account.</p>
-                <h3>Step 10: Open Users Section</h3>
-                <p>Look at the left side panel.</p>
-                <p>Click <strong>Users</strong>.</p>
-                <p>You will see a list (may be empty).</p>
+                <h3>Step 14: Navigate to Users</h3>
+                <ol>
+                    <li>In the left menu look for <strong>Access Management</strong>.</li>
+                    <li>Click <strong>Users</strong>.</li>
+                </ol>
             `
         },
         {
             instruction: `
-                <h3>Step 11: Create New User</h3>
-                <p>Click the blue button <strong>Create user</strong>.</p>
-                <p>A new page opens.</p>
-            `
-        },
-        {
-            instruction: `
-                <h3>Step 12: Enter Username</h3>
-                <p>Click inside the <strong>User name</strong> box.</p>
-                <p>Type:</p>
+                <h3>Step 15: Create New User</h3>
+                <ol>
+                    <li>Click <strong>Create user</strong>.</li>
+                    <li>Enter a user name.</li>
+                </ol>
+                <p>Example:</p>
             `,
-            code: 'student1',
+            code: 'studentuser',
             codeLanguage: ''
         },
         {
             instruction: `
-                <h3>Step 13: Enable Console Access</h3>
-                <p>Below username, find access options.</p>
-                <p>Check:</p>
-                <p>✔ <strong>Provide user access to AWS Management Console</strong></p>
-                <p>👉 This allows login via website.</p>
-            `
-        },
-        {
-            instruction: `
-                <h3>Step 14: Set Password</h3>
-                <p>Select <strong>Custom password</strong>.</p>
-                <p>Enter a password (example: <code>Student@123</code>).</p>
-                <p>If you see:</p>
-                <p>✔ "User must create new password at next sign-in"</p>
-                <p>👉 <strong>UNCHECK</strong> it.</p>
-                <p>This avoids password reset during login.</p>
-            `
-        },
-        {
-            instruction: `
-                <h3>Step 15: Continue</h3>
+                <ol start="3">
+                    <li>Set a custom password.</li>
+                </ol>
                 <p>Click <strong>Next</strong>.</p>
             `
         },
         {
             instruction: `
-                <h2>PART 6: Assign Permissions</h2>
-                <p>Permissions control what this user can access.</p>
-                <h3>Step 16: Choose Permission Method</h3>
-                <p>Select:</p>
-                <p>✔ <strong>Attach policies directly</strong></p>
-            `
-        },
-        {
-            instruction: `
-                <h3>Step 17: Search Policy</h3>
-                <p>In search box type:</p>
+                <h3>Step 16: Assign Permissions</h3>
+                <ol>
+                    <li>Choose <strong>Attach policies directly</strong>.</li>
+                    <li>Search for:</li>
+                </ol>
             `,
             code: 'AmazonS3FullAccess',
             codeLanguage: ''
         },
         {
             instruction: `
-                <p>Wait for result to appear.</p>
-            `
-        },
-        {
-            instruction: `
-                <h3>Step 18: Select Policy</h3>
-                <p>Check the box next to <strong>AmazonS3FullAccess</strong>.</p>
-                <p>👉 This gives access to S3 storage.</p>
-            `
-        },
-        {
-            instruction: `
-                <h3>Step 19: Continue</h3>
+                <ol start="3">
+                    <li>Select the policy.</li>
+                </ol>
                 <p>Click <strong>Next</strong>.</p>
             `
         },
         {
             instruction: `
-                <h2>PART 7: Review & Create User</h2>
-                <h3>Step 20: Review Information</h3>
-                <p>You will see a summary.</p>
-                <p>Check:</p>
-                <p>✔ username correct</p>
-                <p>✔ console access enabled</p>
-                <p>✔ policy attached</p>
+                <h3>Step 17: Review and Create User</h3>
+                <p>You will see a <strong>Permission Summary</strong> page.</p>
+                <ol>
+                    <li>Verify the selected permissions.</li>
+                    <li>Click <strong>Create user</strong>.</li>
+                </ol>
             `
         },
         {
             instruction: `
-                <h3>Step 21: Create User</h3>
-                <p>Click <strong>Create user</strong>.</p>
-            `
-        },
-        {
-            instruction: `
-                <h2>PART 8: Save Login Details (VERY IMPORTANT)</h2>
-                <p>A success page appears.</p>
-                <h3>Step 22: Download Login File</h3>
-                <p>Click <strong>Download .csv file</strong>.</p>
-                <p>Save it in a safe location.</p>
+                <h3>Step 18: Download Login Details</h3>
+                <p>After user creation you will see a success page.</p>
+                <ol>
+                    <li>Click <strong>Download .csv file</strong>.</li>
+                </ol>
                 <p>This file contains:</p>
                 <ul>
-                    <li>login URL</li>
                     <li>username</li>
                     <li>password</li>
+                    <li>console login URL</li>
                 </ul>
+                <p>Save this file safely.</p>
             `
         },
         {
             instruction: `
-                <h3>Step 23: Return to Users List</h3>
+                <h3>Step 19: Return to Users List</h3>
                 <p>Click <strong>Return to users list</strong>.</p>
-                <p>✅ IAM user created successfully.</p>
+                <p>You will now see the newly created IAM user.</p>
             `
         },
         {
             instruction: `
-                <h2>PART 9: Create Custom IAM Policy</h2>
-                <p>Now we create a policy that allows viewing EC2 information.</p>
-                <h3>Step 24: Open Policies</h3>
-                <p>In left menu click <strong>Policies</strong>.</p>
-                <p>Click <strong>Create policy</strong>.</p>
-            `
-        },
-        {
-            instruction: `
-                <h3>Step 25: Switch to JSON Editor</h3>
-                <p>Click the <strong>JSON</strong> tab.</p>
-                <p>Select all text.</p>
-                <p>Press <strong>Delete</strong>.</p>
-            `
-        },
-        {
-            instruction: `
-                <h3>Step 26: Paste Policy Code</h3>
-            `,
-            code: `{
-  "Version": "2012-10-17",
-  "Statement": [
-    {
-      "Effect": "Allow",
-      "Action": [
-        "ec2:DescribeInstances",
-        "ec2:DescribeVolumes",
-        "ec2:DescribeSecurityGroups"
-      ],
-      "Resource": "*"
-    }
-  ]
-}`,
-            codeLanguage: 'json'
-        },
-        {
-            instruction: `
-                <h3>Step 27: Continue</h3>
-                <p>Click <strong>Next</strong>.</p>
-            `
-        },
-        {
-            instruction: `
-                <h3>Step 28: Name Policy</h3>
-                <p><strong>Policy name:</strong></p>
-            `,
-            code: 'EC2ReadOnlyCustomPolicy',
-            codeLanguage: ''
-        },
-        {
-            instruction: `
-                <p>Click <strong>Create policy</strong>.</p>
-                <p>✅ Custom policy created.</p>
-            `
-        },
-        {
-            instruction: `
-                <h2>PART 10: Attach Policy to User</h2>
-                <h3>Step 29: Open Users</h3>
-                <p>Click <strong>Users</strong> (left panel).</p>
-                <p>Click <strong>student1</strong>.</p>
-            `
-        },
-        {
-            instruction: `
-                <h3>Step 30: Add Permissions</h3>
-                <p>Click <strong>Add permissions</strong>.</p>
-                <p>Select:</p>
-                <p>✔ <strong>Attach policies directly</strong></p>
-            `
-        },
-        {
-            instruction: `
-                <h3>Step 31: Search Custom Policy</h3>
-                <p>In search box type:</p>
-            `,
-            code: 'EC2ReadOnlyCustomPolicy',
-            codeLanguage: ''
-        },
-        {
-            instruction: `
-                <p>Check the box.</p>
-            `
-        },
-        {
-            instruction: `
-                <h3>Step 32: Attach Policy</h3>
-                <p>Click <strong>Add permissions</strong>.</p>
-            `
-        },
-        {
-            instruction: `
-                <h2>FINAL RESULT</h2>
-                <p>✔ IAM user created</p>
-                <p>✔ User can login using separate credentials</p>
-                <p>✔ S3 access granted</p>
-                <p>✔ EC2 read-only access granted</p>
-                <p>✔ Root account remains secure</p>
-            `
-        },
-        {
-            instruction: `
-                <h3>IMPORTANT BEGINNER NOTES</h3>
-                <p>✔ Never share root account login.</p>
-                <p>✔ Always create IAM users for access.</p>
-                <p>✔ Policies control permissions.</p>
-                <p>✔ Least permission = better security.</p>
+                <h2>Result</h2>
+                <p>You have successfully:</p>
+                <ul>
+                    <li>Configured billing preferences</li>
+                    <li>Created a CloudWatch billing alarm</li>
+                    <li>Confirmed email subscription</li>
+                    <li>Created an IAM user with permissions</li>
+                </ul>
             `
         }
     ]
 };
 
-const skill3 = {
-    title: 'Skill 3 — Create a Custom VPC with Public Subnets and Launch EC2 Instances',
+const skill2 = {
+    title: 'Practical 2 — Create Custom VPC and Display Network Components',
     steps: [
         {
             instruction: `
                 <h3>Objective</h3>
-                <p>Create your own Virtual Private Cloud (VPC), create public subnets, enable internet access, and launch EC2 servers inside the network.</p>
+                <p>In this experiment you will create your own Virtual Private Cloud (VPC) and configure networking components such as subnets, route tables, and Internet Gateway.</p>
             `
         },
         {
             instruction: `
-                <h2>PART 1: Login to AWS Console</h2>
-                <h3>Step 1: Open Browser</h3>
-                <p>Turn on your laptop.</p>
-                <p>Open <strong>Google Chrome</strong>.</p>
-                <p>Wait for the browser to load.</p>
-            `
-        },
-        {
-            instruction: `
-                <h3>Step 2: Open AWS Website</h3>
-                <p>Click the address bar.</p>
-                <p>Type:</p>
+                <h2>PART 1 — Login to AWS Console</h2>
+                <h3>Step 1: Open AWS Website</h3>
+                <ol>
+                    <li>Open Google Chrome on your laptop.</li>
+                    <li>In the browser address bar type:</li>
+                </ol>
             `,
             code: 'https://aws.amazon.com',
             codeLanguage: ''
         },
         {
             instruction: `
-                <p>Press <strong>Enter</strong>.</p>
+                <ol start="3">
+                    <li>Press <strong>Enter</strong>.</li>
+                </ol>
+                <p>The AWS homepage will appear.</p>
+                <ol start="4">
+                    <li>Look at the top right corner.</li>
+                    <li>Click <strong>Sign In</strong>.</li>
+                    <li>Click <strong>Sign in to Console</strong>.</li>
+                </ol>
             `
         },
         {
             instruction: `
-                <h3>Step 3: Sign in to AWS</h3>
-                <p>Click <strong>Sign In</strong> (top right).</p>
-                <p>Click <strong>Sign in to Console</strong>.</p>
-                <p>Select <strong>Root user</strong>.</p>
-                <p>Enter email → click <strong>Next</strong>.</p>
-                <p>Enter password → click <strong>Sign in</strong>.</p>
-                <p>Enter OTP if asked.</p>
-                <p>✅ AWS Console Home appears.</p>
+                <h3>Step 2: Login using Root User</h3>
+                <ol>
+                    <li>Select <strong>Root user</strong>.</li>
+                    <li>Enter your AWS root email address.</li>
+                    <li>Click <strong>Next</strong>.</li>
+                    <li>Enter your password.</li>
+                    <li>Click <strong>Sign in</strong>.</li>
+                </ol>
+                <p>If Multi Factor Authentication is enabled:</p>
+                <ol>
+                    <li>Enter the MFA verification code.</li>
+                    <li>Click <strong>Sign in</strong>.</li>
+                </ol>
+                <p>You will now see the <strong>AWS Console Home Page</strong>.</p>
             `
         },
         {
             instruction: `
-                <h2>PART 2: Open VPC Service</h2>
-                <h3>Step 4: Use Search Bar</h3>
-                <p>At the top, click inside the search bar.</p>
-                <p>Type:</p>
+                <h2>PART 2 — Open VPC Dashboard</h2>
+                <h3>Step 3: Search for VPC Service</h3>
+                <ol>
+                    <li>At the top of the AWS Console you will see a search bar.</li>
+                    <li>Click inside the search bar.</li>
+                    <li>Type:</li>
+                </ol>
             `,
             code: 'VPC',
             codeLanguage: ''
         },
         {
             instruction: `
-                <p>Click <strong>VPC</strong> from the results.</p>
-                <p>✅ VPC dashboard opens.</p>
+                <ol start="4">
+                    <li>From the search results click <strong>VPC</strong>.</li>
+                </ol>
+                <p>The <strong>VPC Dashboard</strong> will open.</p>
             `
         },
         {
             instruction: `
-                <h2>PART 3: Create Custom VPC</h2>
-                <p>A VPC is your private network in AWS.</p>
-                <h3>Step 5: Open Your VPCs</h3>
-                <p>Look at the left panel.</p>
-                <p>Click <strong>Your VPCs</strong>.</p>
+                <h2>PART 3 — Create a Custom VPC</h2>
+                <h3>Step 4: Create New VPC</h3>
+                <ol>
+                    <li>In the left side navigation menu click <strong>Your VPCs</strong>.</li>
+                    <li>On the right side click the <strong>Create VPC</strong> button.</li>
+                </ol>
+                <p>You will see a configuration page.</p>
             `
         },
         {
             instruction: `
-                <h3>Step 6: Create VPC</h3>
+                <h3>Step 5: Configure VPC Settings</h3>
+                <ol>
+                    <li>Under <strong>Resources to create</strong>, choose <strong>VPC only</strong>.</li>
+                </ol>
+                <p>Now fill the details:</p>
+                <p>Name tag</p>
+            `,
+            code: 'my-custom-vpc',
+            codeLanguage: ''
+        },
+        {
+            instruction: `
+                <p>IPv4 CIDR block</p>
+            `,
+            code: '10.0.0.0/16',
+            codeLanguage: ''
+        },
+        {
+            instruction: `
+                <p>Leave the remaining options as default.</p>
+            `
+        },
+        {
+            instruction: `
+                <h3>Step 6: Create the VPC</h3>
+                <p>Scroll down to the bottom of the page.</p>
                 <p>Click <strong>Create VPC</strong>.</p>
-                <p>Choose <strong>VPC only</strong>.</p>
+                <p>A confirmation message will appear saying the VPC was created successfully.</p>
             `
         },
         {
             instruction: `
-                <h3>Step 7: Enter VPC Details</h3>
-                <p>Fill:</p>
-                <ul>
-                    <li><strong>Name tag</strong> → <code>MyVPC</code></li>
-                    <li><strong>IPv4 CIDR block</strong> → <code>10.0.0.0/16</code></li>
-                </ul>
-                <p>👉 This allows multiple subnets.</p>
+                <h2>PART 4 — Create Subnets</h2>
+                <p>Subnets divide the VPC into smaller networks.</p>
             `
         },
         {
             instruction: `
-                <h3>Step 8: Create</h3>
-                <p>Click <strong>Create VPC</strong>.</p>
-                <p>✅ VPC created successfully.</p>
-            `
-        },
-        {
-            instruction: `
-                <h2>PART 4: Create Public Subnets</h2>
-                <p>Subnets divide the network into sections.</p>
-                <h3>Step 9: Open Subnets</h3>
-                <p>In the left menu click <strong>Subnets</strong>.</p>
+                <h3>Step 7: Open Subnets Page</h3>
+                <ol>
+                    <li>In the left navigation panel click <strong>Subnets</strong>.</li>
+                    <li>You will see a list of existing subnets.</li>
+                </ol>
                 <p>Click <strong>Create subnet</strong>.</p>
             `
         },
         {
             instruction: `
-                <h3>Step 10: Create First Subnet</h3>
-                <p>Fill:</p>
-                <ul>
-                    <li><strong>VPC</strong> → select <code>MyVPC</code></li>
-                    <li><strong>Subnet name</strong> → <code>public-subnet-1</code></li>
-                    <li><strong>Availability Zone</strong> → choose any</li>
-                    <li><strong>IPv4 CIDR</strong> → <code>10.0.1.0/24</code></li>
-                </ul>
-                <p>Click <strong>Add new subnet</strong>.</p>
+                <h3>Step 8: Create Public Subnet</h3>
+                <p>Fill the following details.</p>
+                <p>Select VPC</p>
+            `,
+            code: 'my-custom-vpc',
+            codeLanguage: ''
+        },
+        {
+            instruction: `
+                <p>Subnet name</p>
+            `,
+            code: 'public-subnet',
+            codeLanguage: ''
+        },
+        {
+            instruction: `
+                <p>Availability Zone</p>
+                <p>Select any available zone</p>
+                <p>IPv4 subnet CIDR block</p>
+            `,
+            code: '10.0.1.0/24',
+            codeLanguage: ''
+        },
+        {
+            instruction: `
+                <p>After entering the details click <strong>Create subnet</strong>.</p>
+                <p>You will see a message confirming that <strong>public-subnet was created</strong>.</p>
             `
         },
         {
             instruction: `
-                <h3>Step 11: Create Second Subnet</h3>
-                <p>Fill:</p>
-                <ul>
-                    <li><strong>Subnet name</strong> → <code>public-subnet-2</code></li>
-                    <li><strong>Availability Zone</strong> → choose a different zone</li>
-                    <li><strong>IPv4 CIDR</strong> → <code>10.0.2.0/24</code></li>
-                </ul>
+                <h3>Step 9: Create Private Subnet</h3>
+                <p>Click <strong>Create subnet</strong> again.</p>
+                <p>Enter the details.</p>
+                <p>Select VPC</p>
+            `,
+            code: 'my-custom-vpc',
+            codeLanguage: ''
+        },
+        {
+            instruction: `
+                <p>Subnet name</p>
+            `,
+            code: 'private-subnet',
+            codeLanguage: ''
+        },
+        {
+            instruction: `
+                <p>Availability Zone</p>
+                <p>Select any available zone</p>
+                <p>IPv4 subnet CIDR block</p>
+            `,
+            code: '10.0.2.0/24',
+            codeLanguage: ''
+        },
+        {
+            instruction: `
                 <p>Click <strong>Create subnet</strong>.</p>
-                <p>✅ Two subnets created.</p>
+                <p>Now both subnets are created.</p>
             `
         },
         {
             instruction: `
-                <h2>PART 5: Create Internet Gateway</h2>
-                <p>This allows internet access.</p>
-                <h3>Step 12: Open Internet Gateways</h3>
-                <p>Click <strong>Internet Gateways</strong> (left menu).</p>
+                <h2>PART 5 — Create Internet Gateway</h2>
+                <p>The Internet Gateway allows instances in public subnet to access the internet.</p>
             `
         },
         {
             instruction: `
-                <h3>Step 13: Create Gateway</h3>
+                <h3>Step 10: Open Internet Gateways</h3>
+                <ol>
+                    <li>In the left menu click <strong>Internet Gateways</strong>.</li>
+                    <li>Click the <strong>Create internet gateway</strong> button.</li>
+                </ol>
+            `
+        },
+        {
+            instruction: `
+                <h3>Step 11: Configure Internet Gateway</h3>
+                <p>Name tag</p>
+            `,
+            code: 'my-igw',
+            codeLanguage: ''
+        },
+        {
+            instruction: `
                 <p>Click <strong>Create internet gateway</strong>.</p>
-                <p><strong>Name</strong> → <code>MyIGW</code></p>
-                <p>Click <strong>Create</strong>.</p>
             `
         },
         {
             instruction: `
-                <h3>Step 14: Attach to VPC</h3>
-                <p>Select the gateway.</p>
-                <p>Click <strong>Attach to VPC</strong>.</p>
-                <p>Choose <strong>MyVPC</strong>.</p>
-                <p>Click <strong>Attach</strong>.</p>
-                <p>✅ Internet access enabled.</p>
+                <h3>Step 12: Attach Internet Gateway to VPC</h3>
+                <ol>
+                    <li>Select the newly created gateway <strong>my-igw</strong>.</li>
+                    <li>Click <strong>Actions</strong>.</li>
+                    <li>Select <strong>Attach to VPC</strong>.</li>
+                </ol>
+                <p>From the dropdown choose</p>
+            `,
+            code: 'my-custom-vpc',
+            codeLanguage: ''
+        },
+        {
+            instruction: `
+                <p>Click <strong>Attach internet gateway</strong>.</p>
             `
         },
         {
             instruction: `
-                <h2>PART 6: Create Route Table</h2>
-                <p>This allows traffic to reach the internet.</p>
-                <h3>Step 15: Open Route Tables</h3>
-                <p>Click <strong>Route Tables</strong>.</p>
+                <h2>PART 6 — Create Route Table</h2>
+                <p>Route tables control how traffic moves inside the network.</p>
             `
         },
         {
             instruction: `
-                <h3>Step 16: Create Route Table</h3>
+                <h3>Step 13: Open Route Tables</h3>
+                <ol>
+                    <li>In the left menu click <strong>Route Tables</strong>.</li>
+                    <li>Click <strong>Create route table</strong>.</li>
+                </ol>
+            `
+        },
+        {
+            instruction: `
+                <h3>Step 14: Configure Route Table</h3>
+                <p>Enter the following:</p>
+                <p>Name</p>
+            `,
+            code: 'public-rt',
+            codeLanguage: ''
+        },
+        {
+            instruction: `
+                <p>VPC</p>
+            `,
+            code: 'my-custom-vpc',
+            codeLanguage: ''
+        },
+        {
+            instruction: `
                 <p>Click <strong>Create route table</strong>.</p>
-                <p><strong>Name</strong> → <code>Public-Route-Table</code></p>
-                <p><strong>VPC</strong> → <code>MyVPC</code></p>
-                <p>Click <strong>Create</strong>.</p>
             `
         },
         {
             instruction: `
-                <h3>Step 17: Add Internet Route</h3>
-                <p>Select the route table.</p>
-                <p>Click <strong>Routes</strong> tab.</p>
-                <p>Click <strong>Edit routes</strong>.</p>
-                <p>Click <strong>Add route</strong>.</p>
-                <p>Enter:</p>
-                <ul>
-                    <li><strong>Destination</strong> → <code>0.0.0.0/0</code></li>
-                    <li><strong>Target</strong> → Internet Gateway → <code>MyIGW</code></li>
-                </ul>
+                <h3>Step 15: Add Internet Route</h3>
+                <ol>
+                    <li>Select the route table <strong>public-rt</strong>.</li>
+                    <li>Click the <strong>Routes</strong> tab.</li>
+                    <li>Click <strong>Edit routes</strong>.</li>
+                    <li>Click <strong>Add route</strong>.</li>
+                </ol>
+                <p>Enter the following:</p>
+                <p>Destination</p>
+            `,
+            code: '0.0.0.0/0',
+            codeLanguage: ''
+        },
+        {
+            instruction: `
+                <p>Target</p>
+                <p>Internet Gateway</p>
+                <p>Select <strong>my-igw</strong>.</p>
                 <p>Click <strong>Save changes</strong>.</p>
             `
         },
         {
             instruction: `
-                <h3>Step 18: Associate Subnets</h3>
-                <p>Click <strong>Subnet associations</strong> tab.</p>
-                <p>Click <strong>Edit associations</strong>.</p>
-                <p>Select:</p>
-                <p>✔ <code>public-subnet-1</code></p>
-                <p>✔ <code>public-subnet-2</code></p>
+                <h2>PART 7 — Associate Subnet with Route Table</h2>
+                <h3>Step 16: Associate Public Subnet</h3>
+                <ol>
+                    <li>With <strong>public-rt</strong> selected, click <strong>Subnet associations</strong>.</li>
+                    <li>Click <strong>Edit subnet associations</strong>.</li>
+                </ol>
+                <p>You will see the list of subnets.</p>
+                <ol start="3">
+                    <li>Select <strong>public-subnet</strong>.</li>
+                    <li>Click <strong>Save associations</strong>.</li>
+                </ol>
+            `
+        },
+        {
+            instruction: `
+                <h2>PART 8 — Enable Auto Assign Public IP</h2>
+                <h3>Step 17: Configure Public Subnet</h3>
+                <ol>
+                    <li>Go back to <strong>Subnets</strong>.</li>
+                    <li>Select <strong>public-subnet</strong>.</li>
+                    <li>Click <strong>Actions</strong>.</li>
+                    <li>Click <strong>Edit subnet settings</strong>.</li>
+                </ol>
+                <p>You will see an option:</p>
+                <p><strong>Enable auto-assign public IPv4 address</strong></p>
+                <p>Check this option.</p>
                 <p>Click <strong>Save</strong>.</p>
-                <p>✅ Subnets are now public.</p>
             `
         },
         {
             instruction: `
-                <h2>PART 7: Launch EC2 Instances</h2>
-                <h3>Step 19: Open EC2</h3>
-                <p>Use top search bar.</p>
-                <p>Type <strong>EC2</strong>.</p>
-                <p>Click <strong>EC2</strong>.</p>
-                <p>Click <strong>Instances</strong> → <strong>Launch instances</strong>.</p>
-            `
-        },
-        {
-            instruction: `
-                <h3>Step 20: Configure First Instance</h3>
+                <h2>Result</h2>
+                <p>You have successfully:</p>
                 <ul>
-                    <li><strong>Name</strong> → <code>Server1</code></li>
-                    <li><strong>AMI</strong> → <code>Amazon Linux</code></li>
-                    <li><strong>Instance type</strong> → <code>t2.micro</code></li>
+                    <li>Created a custom VPC</li>
+                    <li>Created public and private subnets</li>
+                    <li>Created an Internet Gateway</li>
+                    <li>Configured a route table</li>
+                    <li>Enabled public IP assignment for the subnet</li>
                 </ul>
-            `
-        },
-        {
-            instruction: `
-                <h3>Step 21: Create Key Pair</h3>
-                <p>Click <strong>Create new key pair</strong>.</p>
-                <p><strong>Name</strong> → <code>mykey</code></p>
-                <p>Click <strong>Create key pair</strong>.</p>
-                <p>Save downloaded file.</p>
-            `
-        },
-        {
-            instruction: `
-                <h3>Step 22: Configure Network</h3>
-                <p>Click <strong>Edit</strong> in network settings.</p>
-                <p>Select:</p>
-                <ul>
-                    <li><strong>VPC</strong> → <code>MyVPC</code></li>
-                    <li><strong>Subnet</strong> → <code>public-subnet-1</code></li>
-                    <li><strong>Auto assign public IP</strong> → <code>Enable</code></li>
-                </ul>
-                <p>Security group:</p>
-                <p>✔ Allow SSH</p>
-                <p>✔ Allow HTTP (optional)</p>
-            `
-        },
-        {
-            instruction: `
-                <h3>Step 23: Launch Instance</h3>
-                <p>Click <strong>Launch instance</strong>.</p>
-                <p>Then click <strong>View all instances</strong>.</p>
-            `
-        },
-        {
-            instruction: `
-                <h3>Step 24: Launch Second Instance</h3>
-                <p>Repeat launch steps:</p>
-                <ul>
-                    <li><strong>Name</strong> → <code>Server2</code></li>
-                    <li><strong>Subnet</strong> → <code>public-subnet-2</code></li>
-                </ul>
-                <p>Launch instance.</p>
-            `
-        },
-        {
-            instruction: `
-                <h2>PART 8: Connect to Instance</h2>
-                <h3>Step 25: Select Instance</h3>
-                <p>On Instances page, select <strong>Server1</strong>.</p>
-                <p>Click <strong>Connect</strong>.</p>
-            `
-        },
-        {
-            instruction: `
-                <h3>Step 26: Open Terminal</h3>
-                <p>Choose <strong>EC2 Instance Connect</strong>.</p>
-                <p>Click <strong>Connect</strong>.</p>
-                <p>Terminal opens.</p>
-            `
-        },
-        {
-            instruction: `
-                <h3>Step 27: Test Command</h3>
-                <p>Type:</p>
-            `,
-            code: 'pwd',
-            codeLanguage: 'bash'
-        },
-        {
-            instruction: `
-                <p>Press <strong>Enter</strong>.</p>
-                <p>You will see the current directory.</p>
-            `
-        },
-        {
-            instruction: `
-                <h2>FINAL RESULT</h2>
-                <p>✔ Custom VPC created</p>
-                <p>✔ Public subnets created</p>
-                <p>✔ Internet access enabled</p>
-                <p>✔ EC2 instances launched</p>
-                <p>✔ Successfully connected to server</p>
-            `
-        },
-        {
-            instruction: `
-                <h3>IMPORTANT NOTES</h3>
-                <p>✔ VPC isolates your network.</p>
-                <p>✔ Subnets organize resources.</p>
-                <p>✔ Internet Gateway enables internet.</p>
-                <p>✔ Route table controls traffic.</p>
+                <p>Your custom VPC network setup is now ready.</p>
             `
         }
     ]
 };
 
-const skill4 = {
-    title: 'Skill 4 — Launch an EC2 Instance and Connect to It',
+const skill3 = {
+    title: 'Practical 3 — Launch EC2 Instance and Deploy a Web Application',
     steps: [
         {
             instruction: `
                 <h3>Objective</h3>
-                <p>Create a cloud server (EC2 instance), connect to it using the browser terminal, and verify it is working.</p>
+                <p>In this experiment you will launch an Amazon EC2 instance and deploy a simple web application on the EC2 server.</p>
+                <p>Amazon EC2 (Elastic Compute Cloud) is a service that provides virtual servers in the cloud where users can run applications.</p>
             `
         },
         {
             instruction: `
-                <h2>PART 1: Open AWS Website</h2>
-                <h3>Step 1: Turn on Laptop & Open Browser</h3>
-                <p>Turn on your laptop.</p>
-                <p>Open <strong>Google Chrome</strong>.</p>
-                <p>Wait for the browser to load.</p>
-            `
-        },
-        {
-            instruction: `
-                <h3>Step 2: Open AWS Website</h3>
-                <p>Click the address bar.</p>
-                <p>Type:</p>
+                <h2>PART 1 — Login to AWS Console</h2>
+                <h3>Step 1: Open AWS Website</h3>
+                <ol>
+                    <li>Open Google Chrome on your computer.</li>
+                    <li>In the browser address bar type:</li>
+                </ol>
             `,
             code: 'https://aws.amazon.com',
             codeLanguage: ''
         },
         {
             instruction: `
-                <p>Press <strong>Enter</strong>.</p>
-                <p>Wait for the AWS homepage to load.</p>
+                <ol start="3">
+                    <li>Press <strong>Enter</strong>.</li>
+                </ol>
+                <p>The AWS homepage will appear.</p>
+                <ol start="4">
+                    <li>Look at the top right corner.</li>
+                    <li>Click <strong>Sign In</strong>.</li>
+                    <li>Click <strong>Sign in to Console</strong>.</li>
+                </ol>
             `
         },
         {
             instruction: `
-                <h2>PART 2: Login to AWS Console</h2>
-                <h3>Step 3: Click Sign In</h3>
-                <p>Look at the top right corner.</p>
-                <p>Click <strong>Sign In</strong>.</p>
+                <h3>Step 2: Login using Root User</h3>
+                <ol>
+                    <li>Select <strong>Root user</strong>.</li>
+                    <li>Enter your AWS root email address.</li>
+                    <li>Click <strong>Next</strong>.</li>
+                    <li>Enter your password.</li>
+                    <li>Click <strong>Sign in</strong>.</li>
+                </ol>
+                <p>If Multi-Factor Authentication is enabled:</p>
+                <ol>
+                    <li>Enter the MFA code from your authentication device.</li>
+                    <li>Click <strong>Sign in</strong> again.</li>
+                </ol>
+                <p>You will now see the <strong>AWS Management Console Home Page</strong>.</p>
             `
         },
         {
             instruction: `
-                <h3>Step 4: Open Console Login</h3>
-                <p>Click <strong>Sign in to Console</strong>.</p>
-            `
-        },
-        {
-            instruction: `
-                <h3>Step 5: Login as Root User</h3>
-                <p>Select <strong>Root user</strong>.</p>
-                <p>Enter your email.</p>
-                <p>Click <strong>Next</strong>.</p>
-                <p>Enter password.</p>
-                <p>Click <strong>Sign in</strong>.</p>
-                <p>Enter OTP if asked.</p>
-                <p>✅ AWS Console Home appears.</p>
-            `
-        },
-        {
-            instruction: `
-                <h2>PART 3: Open EC2 Service</h2>
-                <p>EC2 allows you to create virtual servers.</p>
-                <h3>Step 6: Use Search Bar</h3>
-                <p>Move mouse to the top search bar.</p>
-                <p>Click inside the bar.</p>
-            `
-        },
-        {
-            instruction: `
-                <h3>Step 7: Search EC2</h3>
-                <p>Type:</p>
+                <h2>PART 2 — Launch EC2 Instance</h2>
+                <h3>Step 3: Open EC2 Service</h3>
+                <ol>
+                    <li>At the top of the AWS console you will see a search bar.</li>
+                    <li>Click inside the search bar.</li>
+                    <li>Type:</li>
+                </ol>
             `,
             code: 'EC2',
             codeLanguage: ''
         },
         {
             instruction: `
-                <p>Click <strong>EC2</strong> (orange cube icon).</p>
-                <p>✅ EC2 Dashboard opens.</p>
+                <ol start="4">
+                    <li>From the search results select <strong>EC2</strong>.</li>
+                </ol>
+                <p>The EC2 dashboard will open.</p>
             `
         },
         {
             instruction: `
-                <h2>PART 4: Launch New EC2 Instance</h2>
-                <h3>Step 8: Open Instances Page</h3>
-                <p>Look at the left menu.</p>
-                <p>Click <strong>Instances</strong>.</p>
+                <h3>Step 4: Start Instance Creation</h3>
+                <ol>
+                    <li>On the EC2 dashboard locate the button <strong>Launch Instance</strong>.</li>
+                    <li>Click <strong>Launch Instance</strong>.</li>
+                </ol>
+                <p>You will now see the instance configuration page.</p>
             `
         },
         {
             instruction: `
-                <h3>Step 9: Start Launch Wizard</h3>
-                <p>Click <strong>Launch instances</strong> button.</p>
-                <p>You are now on the <strong>Launch an instance</strong> page.</p>
-            `
-        },
-        {
-            instruction: `
-                <h2>PART 5: Configure Instance</h2>
-                <h3>Step 10: Enter Instance Name</h3>
-                <p>At the top:</p>
-                <p>Find <strong>Name and tags</strong></p>
-                <p>Type:</p>
+                <h3>Step 5: Enter Instance Name</h3>
+                <p>Under <strong>Name and tags</strong> section enter the instance name.</p>
+                <p>Example:</p>
             `,
-            code: 'MyServer',
+            code: 'MyEC2Server',
             codeLanguage: ''
         },
         {
             instruction: `
-                <h3>Step 11: Choose Operating System (AMI)</h3>
-                <p>Scroll slightly down to:</p>
-                <p><strong>Application and OS Images (AMI)</strong></p>
-                <p>Under Quick Start:</p>
-                <p>✔ Click <strong>Amazon Linux</strong></p>
-                <p>It will highlight when selected.</p>
+                <h3>Step 6: Select Amazon Machine Image (AMI)</h3>
+                <p>Scroll down to the <strong>Application and OS Images</strong> section.</p>
+                <ol>
+                    <li>Select <strong>Amazon Linux 2 AMI</strong>.</li>
+                </ol>
+                <p>Amazon Linux is commonly used for web servers.</p>
             `
         },
         {
             instruction: `
-                <h3>Step 12: Choose Instance Type</h3>
-                <p>Scroll down to <strong>Instance type</strong>.</p>
+                <h3>Step 7: Select Instance Type</h3>
+                <p>Scroll down to <strong>Instance Type</strong>.</p>
                 <p>Select:</p>
-                <p>✔ <code>t2.micro</code></p>
-                <p>⚠ This is free tier eligible.</p>
+            `,
+            code: 't2.micro',
+            codeLanguage: ''
+        },
+        {
+            instruction: `
+                <p>This instance type is eligible for the AWS Free Tier.</p>
             `
         },
         {
             instruction: `
-                <h2>PART 6: Create Key Pair (VERY IMPORTANT)</h2>
-                <p>Key pair is required to access the server securely.</p>
-                <h3>Step 13: Create Key Pair</h3>
-                <p>Scroll to <strong>Key pair (login)</strong>.</p>
-                <p>Click <strong>Create new key pair</strong>.</p>
-                <p>A popup appears.</p>
-                <p>Fill:</p>
-                <ul>
-                    <li><strong>Key pair name</strong> → <code>mykey</code></li>
-                    <li><strong>Key pair type</strong> → <code>RSA</code></li>
-                    <li><strong>Private key format</strong> → <code>.pem</code></li>
-                </ul>
-                <p>Click <strong>Create key pair</strong>.</p>
-                <p>📥 File downloads automatically.</p>
-                <p>⚠ Save this file safely.</p>
-                <p>⚠ Do NOT delete it.</p>
+                <h3>Step 8: Create or Select Key Pair</h3>
+                <p>Scroll down to <strong>Key pair (login)</strong>.</p>
+                <p>You must create a key pair to connect to the instance.</p>
+                <ol>
+                    <li>Click <strong>Create new key pair</strong>.</li>
+                    <li>Enter a key pair name.</li>
+                </ol>
+                <p>Example:</p>
+            `,
+            code: 'ec2key',
+            codeLanguage: ''
+        },
+        {
+            instruction: `
+                <ol start="3">
+                    <li>Select key pair type:</li>
+                </ol>
+            `,
+            code: 'RSA',
+            codeLanguage: ''
+        },
+        {
+            instruction: `
+                <ol start="4">
+                    <li>Click <strong>Create key pair</strong>.</li>
+                </ol>
+                <p>The <strong>.pem file will automatically download</strong> to your computer.</p>
+                <p>Save this file safely because it is required to connect to the EC2 instance.</p>
             `
         },
         {
             instruction: `
-                <h2>PART 7: Configure Network Settings</h2>
-                <h3>Step 14: Edit Network Settings</h3>
+                <h3>Step 9: Configure Security Group</h3>
                 <p>Scroll to <strong>Network settings</strong>.</p>
-                <p>Click <strong>Edit</strong>.</p>
+                <p>You need to allow access for SSH and HTTP.</p>
+                <p>Configure the following rules:</p>
+                <p><strong>SSH</strong><br>Port: 22<br>Source: My IP</p>
+                <p><strong>HTTP</strong><br>Port: 80<br>Source: Anywhere (0.0.0.0/0)</p>
+                <p>These rules allow you to connect to the server and access the web page.</p>
             `
         },
         {
             instruction: `
-                <h3>Step 15: Enable Public IP</h3>
-                <p>Find:</p>
-                <p><strong>Auto-assign public IP</strong></p>
-                <p>Select:</p>
-                <p>✔ <strong>Enable</strong></p>
-                <p>This allows internet access.</p>
+                <h3>Step 10: Launch the Instance</h3>
+                <p>Scroll to the bottom of the page.</p>
+                <p>Click <strong>Launch Instance</strong>.</p>
+                <p>You will see a message saying the instance was launched successfully.</p>
             `
         },
         {
             instruction: `
-                <h3>Step 16: Configure Security Group</h3>
-                <p>Under firewall settings:</p>
-                <p>✔ Allow SSH traffic from Anywhere</p>
-                <p>✔ Allow HTTP traffic from internet (optional)</p>
-                <p>SSH allows connection to server.</p>
-            `
-        },
-        {
-            instruction: `
-                <h2>PART 8: Launch Instance</h2>
-                <h3>Step 17: Launch Server</h3>
-                <p>Scroll to bottom right.</p>
-                <p>Click:</p>
-                <p><strong>Launch instance</strong></p>
-                <p>⏳ Wait a few seconds.</p>
-            `
-        },
-        {
-            instruction: `
-                <h3>Step 18: View Instance</h3>
-                <p>You will see:</p>
-                <p><strong>Instance launched successfully</strong></p>
-                <p>Click:</p>
-                <p><strong>View all instances</strong></p>
-            `
-        },
-        {
-            instruction: `
-                <h2>PART 9: Connect to EC2 Instance</h2>
-                <h3>Step 19: Select Instance</h3>
-                <p>You will see a list.</p>
-                <p>Find:</p>
-                <p><strong>MyServer</strong></p>
-                <p>Click the small checkbox next to it.</p>
-            `
-        },
-        {
-            instruction: `
-                <h3>Step 20: Click Connect</h3>
-                <p>Look at top right.</p>
-                <p>Click:</p>
-                <p><strong>Connect</strong></p>
-                <p>A popup window opens.</p>
-            `
-        },
-        {
-            instruction: `
-                <h3>Step 21: Choose Connection Method</h3>
-                <p>Select tab:</p>
-                <p>✔ <strong>EC2 Instance Connect</strong></p>
-                <p>Click:</p>
-                <p><strong>Connect</strong></p>
-            `
-        },
-        {
-            instruction: `
-                <h2>PART 10: Terminal Opens</h2>
-                <p>A black terminal window appears.</p>
-                <p>You will see something like:</p>
+                <h2>PART 3 — Connect to EC2 using MobaXterm</h2>
+                <h3>Step 11: Download MobaXterm</h3>
+                <p>MobaXterm is a terminal application used to connect to remote servers.</p>
+                <ol>
+                    <li>Open a new browser tab.</li>
+                    <li>Go to the following website:</li>
+                </ol>
             `,
-            code: 'ec2-user@ip-xxx-xxx-xxx:~$',
+            code: 'https://mobaxterm.mobatek.net/download-home-edition.html',
             codeLanguage: ''
         },
         {
             instruction: `
-                <p>This means you are inside the server.</p>
+                <ol start="3">
+                    <li>Download the <strong>Home Edition</strong> version.</li>
+                    <li>Install the application on your computer.</li>
+                </ol>
             `
         },
         {
             instruction: `
-                <h2>PART 11: Test the Server</h2>
-                <h3>Step 22: Run Command</h3>
-                <p>Type:</p>
+                <h3>Step 12: Open MobaXterm</h3>
+                <ol>
+                    <li>Launch the <strong>MobaXterm</strong> application.</li>
+                    <li>Click <strong>Session</strong>.</li>
+                    <li>Choose <strong>SSH</strong>.</li>
+                </ol>
+            `
+        },
+        {
+            instruction: `
+                <h3>Step 13: Connect to EC2 Instance</h3>
+                <p>Go back to the AWS EC2 console.</p>
+                <ol>
+                    <li>Click <strong>Instances</strong> in the left menu.</li>
+                    <li>Select the instance you created.</li>
+                </ol>
+                <p>You will see details of the instance.</p>
+                <ol start="3">
+                    <li>Copy the <strong>Public IPv4 address</strong>.</li>
+                </ol>
+                <p>Now go back to MobaXterm.</p>
+                <ol start="4">
+                    <li>Paste the Public IP address in the <strong>Remote host</strong> field.</li>
+                    <li>Select the option <strong>Specify username</strong> and enter:</li>
+                </ol>
             `,
-            code: 'pwd',
+            code: 'ec2-user',
+            codeLanguage: ''
+        },
+        {
+            instruction: `
+                <ol start="6">
+                    <li>Click <strong>Advanced SSH settings</strong>.</li>
+                    <li>Browse and select the <strong>.pem key file</strong> you downloaded earlier.</li>
+                </ol>
+                <p>Click <strong>OK</strong> to connect.</p>
+                <p>You are now connected to the EC2 server terminal.</p>
+            `
+        },
+        {
+            instruction: `
+                <h2>PART 4 — Update the Server</h2>
+                <h3>Step 14: Update System Packages</h3>
+                <p>In the terminal type the following command:</p>
+            `,
+            code: 'sudo yum update -y',
             codeLanguage: 'bash'
         },
         {
             instruction: `
                 <p>Press <strong>Enter</strong>.</p>
-                <p>You will see a directory path.</p>
-                <p>This confirms the server is working.</p>
+                <p>This command updates all system packages.</p>
             `
         },
         {
             instruction: `
-                <h2>PART 12: Exit Terminal</h2>
-                <p>Close the browser terminal tab.</p>
-                <p>Return to instances page.</p>
-            `
-        },
-        {
-            instruction: `
-                <h2>PART 13: Stop Instance (IMPORTANT TO AVOID CHARGES)</h2>
-                <h3>Step 23: Stop Server</h3>
-                <p>Select the instance.</p>
-                <p>Click <strong>Instance state</strong>.</p>
-                <p>Click <strong>Stop instance</strong>.</p>
-                <p>Confirm.</p>
-                <p>Wait until state shows <strong>Stopped</strong>.</p>
-            `
-        },
-        {
-            instruction: `
-                <h2>FINAL RESULT</h2>
-                <p>✔ EC2 instance created</p>
-                <p>✔ Connected successfully</p>
-                <p>✔ Command executed inside server</p>
-                <p>✔ Instance stopped safely</p>
-            `
-        },
-        {
-            instruction: `
-                <h3>IMPORTANT NOTES</h3>
-                <p>✔ EC2 is a virtual server in the cloud.</p>
-                <p>✔ Key pair is required for secure access.</p>
-                <p>✔ Always stop instance after use.</p>
-            `
-        }
-    ]
-};
-
-const skill5 = {
-    title: 'Skill 5 — Create a Custom AMI from a Configured EC2 Instance',
-    steps: [
-        {
-            instruction: `
-                <h3>Objective</h3>
-                <p>Launch an EC2 instance, install software, create a custom AMI, and launch a new instance with the same configuration.</p>
-            `
-        },
-        {
-            instruction: `
-                <h2>PART 1: Open AWS Website</h2>
-                <h3>Step 1: Open Browser</h3>
-                <p>Turn on your laptop.</p>
-                <p>Open <strong>Google Chrome</strong>.</p>
-                <p>Wait for browser to load.</p>
-            `
-        },
-        {
-            instruction: `
-                <h3>Step 2: Open AWS Website</h3>
-                <p>Click the address bar.</p>
-                <p>Type:</p>
-            `,
-            code: 'https://aws.amazon.com',
-            codeLanguage: ''
-        },
-        {
-            instruction: `
-                <p>Press <strong>Enter</strong>.</p>
-            `
-        },
-        {
-            instruction: `
-                <h2>PART 2: Login to AWS Console</h2>
-                <h3>Step 3: Sign In</h3>
-                <p>Click <strong>Sign In</strong> (top right).</p>
-                <p>Click <strong>Sign in to Console</strong>.</p>
-            `
-        },
-        {
-            instruction: `
-                <h3>Step 4: Login as Root User</h3>
-                <p>Select <strong>Root user</strong>.</p>
-                <p>Enter email → click <strong>Next</strong>.</p>
-                <p>Enter password → click <strong>Sign in</strong>.</p>
-                <p>Enter OTP if asked.</p>
-                <p>✅ AWS Console opens.</p>
-            `
-        },
-        {
-            instruction: `
-                <h2>PART 3: Open EC2 Service</h2>
-                <h3>Step 5: Search EC2</h3>
-                <p>Click search bar at top.</p>
-                <p>Type:</p>
-            `,
-            code: 'EC2',
-            codeLanguage: ''
-        },
-        {
-            instruction: `
-                <p>Click <strong>EC2</strong>.</p>
-            `
-        },
-        {
-            instruction: `
-                <h3>Step 6: Open Instances</h3>
-                <p>Click <strong>Instances</strong> in left panel.</p>
-                <p>Click <strong>Launch instances</strong>.</p>
-            `
-        },
-        {
-            instruction: `
-                <h2>PART 4: Launch Instance (VM-1)</h2>
-                <h3>Step 7: Name the Instance</h3>
-                <p>In <strong>Name</strong> field type:</p>
-            `,
-            code: 'VM-1',
-            codeLanguage: ''
-        },
-        {
-            instruction: `
-                <h3>Step 8: Select Operating System</h3>
-                <p>Under <strong>Application and OS Images</strong>:</p>
-                <p>✔ Click <strong>Amazon Linux</strong></p>
-            `
-        },
-        {
-            instruction: `
-                <h3>Step 9: Select Instance Type</h3>
-                <p>Choose:</p>
-                <p>✔ <code>t2.micro</code></p>
-            `
-        },
-        {
-            instruction: `
-                <h2>PART 5: Create Key Pair</h2>
-                <h3>Step 10: Create Key Pair</h3>
-                <p>Scroll to <strong>Key pair (login)</strong>.</p>
-                <p>Click <strong>Create new key pair</strong>.</p>
-                <p>Fill:</p>
-                <ul>
-                    <li><strong>Key pair name</strong> → <code>amikey</code></li>
-                    <li><strong>Type</strong> → <code>RSA</code></li>
-                    <li><strong>Format</strong> → <code>.pem</code></li>
-                </ul>
-                <p>Click <strong>Create key pair</strong>.</p>
-                <p>📥 File downloads automatically.</p>
-                <p>⚠ Save it safely.</p>
-            `
-        },
-        {
-            instruction: `
-                <h2>PART 6: Configure Network Settings</h2>
-                <h3>Step 11: Edit Network</h3>
-                <p>Scroll to <strong>Network settings</strong> → click <strong>Edit</strong>.</p>
-                <p>Enable:</p>
-                <p>✔ Allow HTTP traffic</p>
-                <p>✔ Allow HTTPS traffic</p>
-                <p>This allows website access.</p>
-            `
-        },
-        {
-            instruction: `
-                <h3>Step 12: Launch Instance</h3>
-                <p>Click <strong>Launch instance</strong>.</p>
-                <p>Then click <strong>View all instances</strong>.</p>
-                <p>Wait until status shows <strong>Running</strong>.</p>
-            `
-        },
-        {
-            instruction: `
-                <h2>PART 7: Connect to VM-1</h2>
-                <h3>Step 13: Select Instance</h3>
-                <p>Check the box next to <strong>VM-1</strong>.</p>
-            `
-        },
-        {
-            instruction: `
-                <h3>Step 14: Connect</h3>
-                <p>Click <strong>Connect</strong> → select <strong>EC2 Instance Connect</strong> → click <strong>Connect</strong>.</p>
-                <p>A black terminal window opens.</p>
-                <p>You are now inside the server.</p>
-            `
-        },
-        {
-            instruction: `
-                <h2>PART 8: Install Apache Web Server</h2>
-                <p>Apache allows hosting a website.</p>
-                <h3>Step 15: Install Apache</h3>
-                <p>Type:</p>
+                <h2>PART 5 — Install Web Server</h2>
+                <h3>Step 15: Install Apache Web Server</h3>
+                <p>Type the following command:</p>
             `,
             code: 'sudo yum install httpd -y',
             codeLanguage: 'bash'
         },
         {
             instruction: `
-                <p>Press <strong>Enter</strong> and wait.</p>
+                <p>Press <strong>Enter</strong>.</p>
+                <p>Apache web server will be installed.</p>
             `
         },
         {
             instruction: `
-                <h3>Step 16: Enable Apache</h3>
-            `,
-            code: 'sudo systemctl enable httpd',
-            codeLanguage: 'bash'
-        },
-        {
-            instruction: `
-                <h3>Step 17: Start Apache</h3>
+                <h3>Step 16: Start Web Server</h3>
+                <p>Type:</p>
             `,
             code: 'sudo systemctl start httpd',
             codeLanguage: 'bash'
         },
         {
             instruction: `
-                <h3>Step 18: Check Apache Status</h3>
+                <p>Press <strong>Enter</strong>.</p>
+            `
+        },
+        {
+            instruction: `
+                <h3>Step 17: Enable Web Server on Boot</h3>
+                <p>Type:</p>
             `,
-            code: 'sudo systemctl status httpd',
+            code: 'sudo systemctl enable httpd',
             codeLanguage: 'bash'
         },
         {
             instruction: `
-                <p>You should see:</p>
-                <p><code>active (running)</code></p>
-                <p>Press <strong>q</strong> to exit status screen.</p>
+                <p>Press <strong>Enter</strong>.</p>
+                <p>This ensures the web server starts automatically when the instance starts.</p>
             `
         },
         {
             instruction: `
-                <h2>PART 9: Install Java</h2>
-                <h3>Step 19: Install Java</h3>
+                <h2>PART 6 — Deploy Web Application</h2>
+                <h3>Step 18: Move to Web Directory</h3>
+                <p>Type the following command:</p>
             `,
-            code: 'sudo yum install java-devel',
+            code: 'cd /var/www/html',
             codeLanguage: 'bash'
         },
         {
             instruction: `
-                <p>Press <strong>y</strong> if asked.</p>
+                <p>Press <strong>Enter</strong>.</p>
+                <p>This directory stores website files.</p>
             `
         },
         {
             instruction: `
-                <h3>Step 20: Verify Java</h3>
+                <h3>Step 19: Create Web Page</h3>
+                <p>Type:</p>
             `,
-            code: 'java\njavac',
+            code: 'sudo nano index.html',
             codeLanguage: 'bash'
         },
         {
             instruction: `
-                <p>If usage information appears → Java installed correctly.</p>
-            `
-        },
-        {
-            instruction: `
-                <h2>PART 10: Create and Run Java Program</h2>
-                <h3>Step 21: Create Java File</h3>
+                <p>or</p>
             `,
-            code: 'vim Helloworld.java',
+            code: 'sudo vim index.html',
             codeLanguage: 'bash'
         },
         {
             instruction: `
-                <p>Press <strong>i</strong> to enter insert mode.</p>
-                <p>Paste:</p>
-            `,
-            code: `class HelloWorld {
-  public static void main(String args[]) {
-    System.out.println("Hello Cloud");
-  }
-}`,
-            codeLanguage: 'java'
-        },
-        {
-            instruction: `
-                <p>Press:</p>
-                <p><strong>ESC</strong> → type <code>:wq</code> → press <strong>Enter</strong></p>
+                <p>Press <strong>Enter</strong>.</p>
             `
         },
         {
             instruction: `
-                <h3>Step 22: Rename File</h3>
+                <h3>Step 20: Add Website Content</h3>
+                <p>Inside the file type the following text:</p>
             `,
-            code: 'mv Helloworld.java HelloWorld.java',
-            codeLanguage: 'bash'
-        },
-        {
-            instruction: `
-                <h3>Step 23: Compile Program</h3>
-            `,
-            code: 'javac HelloWorld.java',
-            codeLanguage: 'bash'
-        },
-        {
-            instruction: `
-                <h3>Step 24: Run Program</h3>
-            `,
-            code: 'java HelloWorld',
-            codeLanguage: 'bash'
-        },
-        {
-            instruction: `
-                <p>You will see:</p>
-                <p><code>Hello Cloud</code></p>
-            `
-        },
-        {
-            instruction: `
-                <h2>PART 11: Stop Instance Before Creating AMI</h2>
-                <h3>Step 25: Go Back to Instances Page</h3>
-                <p>Close terminal tab → return to EC2 Instances.</p>
-            `
-        },
-        {
-            instruction: `
-                <h3>Step 26: Stop Instance</h3>
-                <p>Select <strong>VM-1</strong> → click <strong>Instance state</strong> → <strong>Stop instance</strong>.</p>
-                <p>Wait until status shows <strong>Stopped</strong>.</p>
-            `
-        },
-        {
-            instruction: `
-                <h2>PART 12: Create Custom AMI</h2>
-                <h3>Step 27: Create Image</h3>
-                <p>Select <strong>VM-1</strong>.</p>
-                <p>Click <strong>Actions</strong>.</p>
-                <p>Click <strong>Image and templates</strong> → <strong>Create image</strong>.</p>
-            `
-        },
-        {
-            instruction: `
-                <h3>Step 28: Name Image</h3>
-                <p>Enter:</p>
-            `,
-            code: 'cis-image',
+            code: 'Application Successfully Deployed on EC2',
             codeLanguage: ''
         },
         {
             instruction: `
-                <p>Click <strong>Create image</strong>.</p>
-                <p>Wait until AMI becomes available.</p>
+                <p>Save and exit the editor.</p>
             `
         },
         {
             instruction: `
-                <h2>PART 13: Launch New Instance from AMI</h2>
-                <h3>Step 29: Launch Instance</h3>
-                <p>Click <strong>Launch instances</strong>.</p>
-                <p>Name:</p>
+                <h2>PART 7 — Access the Application</h2>
+                <h3>Step 21: Open Browser</h3>
+                <ol>
+                    <li>Go back to the EC2 dashboard.</li>
+                    <li>Copy the <strong>Public IPv4 Address</strong>.</li>
+                </ol>
+                <p>Open a new browser tab.</p>
+                <p>Paste the Public IP address in the address bar:</p>
             `,
-            code: 'VM-2',
+            code: 'http://PUBLIC-IP',
             codeLanguage: ''
         },
         {
             instruction: `
-                <h3>Step 30: Select Your AMI</h3>
-                <p>Click <strong>Browse more AMIs</strong>.</p>
-                <p>Click <strong>My AMIs</strong>.</p>
-                <p>Select <strong>cis-image</strong>.</p>
-            `
-        },
-        {
-            instruction: `
-                <h3>Step 31: Select Key Pair</h3>
-                <p>Choose:</p>
-                <p><code>amikey</code></p>
-            `
-        },
-        {
-            instruction: `
-                <h3>Step 32: Enable HTTP & HTTPS</h3>
-                <p>Allow both.</p>
-                <p>Click <strong>Launch instance</strong>.</p>
-            `
-        },
-        {
-            instruction: `
-                <h2>PART 14: Connect to VM-2</h2>
-                <h3>Step 33:</h3>
-                <p>Select <strong>VM-2</strong> → click <strong>Connect</strong> → <strong>Connect</strong>.</p>
-                <p>Terminal opens.</p>
-            `
-        },
-        {
-            instruction: `
-                <h2>PART 15: Verify Software Copied</h2>
-                <p>Run:</p>
+                <p>Press <strong>Enter</strong>.</p>
+                <p>You will see the message:</p>
             `,
-            code: 'ls\njava\nsudo systemctl status httpd',
-            codeLanguage: 'bash'
+            code: 'Application Successfully Deployed on EC2',
+            codeLanguage: ''
         },
         {
             instruction: `
-                <p>Apache and Java should already be installed.</p>
-                <p>This confirms AMI worked.</p>
-            `
-        },
-        {
-            instruction: `
-                <h2>PART 16: Stop VM-2</h2>
-                <p>Select <strong>VM-2</strong> → <strong>Instance state</strong> → <strong>Stop instance</strong></p>
-            `
-        },
-        {
-            instruction: `
-                <h2>FINAL RESULT</h2>
-                <p>✔ Apache installed</p>
-                <p>✔ Java installed & program executed</p>
-                <p>✔ Custom AMI created</p>
-                <p>✔ New instance launched from AMI</p>
-                <p>✔ Configuration successfully copied</p>
-            `
-        },
-        {
-            instruction: `
-                <h3>IMPORTANT NOTES</h3>
-                <p>✔ AMI stores complete server configuration.</p>
-                <p>✔ Useful for backup & scaling.</p>
-                <p>✔ Always stop instances to avoid charges.</p>
+                <h2>Result</h2>
+                <p>You have successfully:</p>
+                <ul>
+                    <li>Launched an EC2 instance</li>
+                    <li>Connected to the instance using SSH</li>
+                    <li>Installed Apache Web Server</li>
+                    <li>Deployed a simple web application</li>
+                    <li>Accessed the application using the public IP address</li>
+                </ul>
             `
         }
     ]
 };
 
-const skill6 = {
-    title: 'Skill 6 — Enable S3 Versioning and Upload Multiple Versions of a File',
+const skill4 = {
+    title: 'Practical 4 — Launch EC2 Instance and Deploy a Website Template',
     steps: [
         {
             instruction: `
                 <h3>Objective</h3>
-                <p>Create an S3 bucket, upload multiple versions of the same file, enable versioning, and view older versions.</p>
+                <p>In this experiment you will launch an EC2 machine and deploy a ready-made website template on the server.</p>
             `
         },
         {
             instruction: `
-                <h2>PART 1: Prepare Images on Your Laptop</h2>
-                <p>We first create files to upload.</p>
-                <h3>Step 1: Download First Image</h3>
-                <p>Open your web browser.</p>
-                <p>In Google search type:</p>
-            `,
-            code: 'Virat Kohli',
-            codeLanguage: ''
-        },
-        {
-            instruction: `
-                <p>Click <strong>Images</strong>.</p>
-                <p>Right-click any image.</p>
-                <p>Click <strong>Copy image</strong>.</p>
-            `
-        },
-        {
-            instruction: `
-                <h3>Step 2: Open Paint Application</h3>
-                <p>Press <strong>Windows key</strong>.</p>
-                <p>Type:</p>
-            `,
-            code: 'Paint',
-            codeLanguage: ''
-        },
-        {
-            instruction: `
-                <p>Click <strong>Paint</strong> to open it.</p>
-            `
-        },
-        {
-            instruction: `
-                <h3>Step 3: Paste Image</h3>
-                <p>Press <strong>Ctrl + V</strong> to paste.</p>
-                <p>Image appears in Paint.</p>
-            `
-        },
-        {
-            instruction: `
-                <h3>Step 4: Resize Image</h3>
-                <p>Click <strong>Resize</strong> in toolbar.</p>
-                <p>Adjust size if needed.</p>
-                <p>Click <strong>OK</strong>.</p>
-            `
-        },
-        {
-            instruction: `
-                <h3>Step 5: Save Image</h3>
-                <p>Click <strong>File</strong> → <strong>Save As</strong> → <strong>JPEG picture</strong>.</p>
-                <p>File name:</p>
-            `,
-            code: 'virat',
-            codeLanguage: ''
-        },
-        {
-            instruction: `
-                <p>Click <strong>Save</strong>.</p>
-            `
-        },
-        {
-            instruction: `
-                <h3>Step 6: Download Second Image</h3>
-                <p>Search Google:</p>
-            `,
-            code: 'Rohit Sharma',
-            codeLanguage: ''
-        },
-        {
-            instruction: `
-                <p>Open an image.</p>
-                <p>Right-click → <strong>Copy image</strong>.</p>
-            `
-        },
-        {
-            instruction: `
-                <h3>Step 7: Paste & Save Second Image</h3>
-                <p>Open Paint again.</p>
-                <p>Press <strong>Ctrl + V</strong>.</p>
-                <p>Resize if needed.</p>
-                <p>Click <strong>File</strong> → <strong>Save As</strong> → <strong>JPEG</strong>.</p>
-                <p>Save name:</p>
-            `,
-            code: 'rohit',
-            codeLanguage: ''
-        },
-        {
-            instruction: `
-                <h3>Step 8: Create Duplicate File with Same Name</h3>
-                <p>Now we create a file with the SAME name to test versioning.</p>
-                <p>Copy the rohit image.</p>
-                <p>Rename the copy to:</p>
-            `,
-            code: 'virat.jpg',
-            codeLanguage: ''
-        },
-        {
-            instruction: `
-                <p>Now you have:</p>
-                <p>✔ virat.jpg (Virat image)</p>
-                <p>✔ virat.jpg (Rohit image renamed)</p>
-            `
-        },
-        {
-            instruction: `
-                <h2>PART 2: Login to AWS</h2>
-                <h3>Step 9: Open AWS Website</h3>
-                <p>Open:</p>
+                <h2>PART 1 — Login to AWS Console</h2>
+                <h3>Step 1: Open AWS Website</h3>
+                <ol>
+                    <li>Open Google Chrome on your laptop.</li>
+                    <li>In the browser address bar type:</li>
+                </ol>
             `,
             code: 'https://aws.amazon.com',
             codeLanguage: ''
         },
         {
             instruction: `
-                <p>Click <strong>Sign In</strong> → <strong>Sign in to Console</strong></p>
-                <p>Login as <strong>Root user</strong>.</p>
+                <ol start="3">
+                    <li>Press <strong>Enter</strong>.</li>
+                </ol>
+                <p>The AWS homepage will appear.</p>
+                <ol start="4">
+                    <li>In the top right corner click <strong>Sign In</strong>.</li>
+                    <li>Click <strong>Sign in to Console</strong>.</li>
+                </ol>
             `
         },
         {
             instruction: `
-                <h2>PART 3: Open S3 Service</h2>
-                <h3>Step 10: Search S3</h3>
-                <p>Click search bar.</p>
+                <h3>Step 2: Login using Root User</h3>
+                <ol>
+                    <li>Select <strong>Root user</strong>.</li>
+                    <li>Enter the root email address.</li>
+                    <li>Click <strong>Next</strong>.</li>
+                    <li>Enter your password.</li>
+                    <li>Click <strong>Sign in</strong>.</li>
+                </ol>
+                <p>If MFA is enabled:</p>
+                <ol>
+                    <li>Enter the MFA verification code.</li>
+                    <li>Click <strong>Sign in</strong>.</li>
+                </ol>
+                <p>You will now see the <strong>AWS Console Home Page</strong>.</p>
+            `
+        },
+        {
+            instruction: `
+                <h2>PART 2 — Launch EC2 Instance</h2>
+                <h3>Step 3: Open EC2 Service</h3>
+                <ol>
+                    <li>At the top of the AWS console you will see a search bar.</li>
+                    <li>Click inside the search bar.</li>
+                    <li>Type:</li>
+                </ol>
+            `,
+            code: 'EC2',
+            codeLanguage: ''
+        },
+        {
+            instruction: `
+                <ol start="4">
+                    <li>From the search results click <strong>EC2</strong>.</li>
+                </ol>
+                <p>The EC2 dashboard will open.</p>
+            `
+        },
+        {
+            instruction: `
+                <h3>Step 4: Open Instance Creation Page</h3>
+                <ol>
+                    <li>On the EC2 dashboard locate the <strong>Launch Instance</strong> button.</li>
+                    <li>Click <strong>Launch Instance</strong>.</li>
+                </ol>
+            `
+        },
+        {
+            instruction: `
+                <h3>Step 5: Enter Instance Name</h3>
+                <p>Under <strong>Name and tags</strong>, enter the instance name.</p>
+                <p>Example:</p>
+            `,
+            code: 'machine1',
+            codeLanguage: ''
+        },
+        {
+            instruction: `
+                <h3>Step 6: Select Amazon Machine Image</h3>
+                <p>Scroll down to the <strong>Application and OS Images (AMI)</strong> section.</p>
+                <ol>
+                    <li>Click <strong>Browse more AMIs</strong>.</li>
+                    <li>Select the <strong>first available Amazon Linux image</strong>.</li>
+                </ol>
+            `
+        },
+        {
+            instruction: `
+                <h3>Step 7: Select Key Pair</h3>
+                <p>Scroll down to <strong>Key pair (login)</strong>.</p>
+                <p>Select the <strong>default key pair</strong> if it already exists.</p>
+                <p>If a key pair is not available, create one.</p>
+            `
+        },
+        {
+            instruction: `
+                <h3>Step 8: Configure Network Settings</h3>
+                <p>Scroll down to the <strong>Network settings</strong> section.</p>
+                <p>Make sure the following options are selected:</p>
+                <p><strong>SSH</strong><br>Port: 22</p>
+                <p><strong>HTTP</strong><br>Port: 80</p>
+                <p>These allow remote access and web traffic.</p>
+            `
+        },
+        {
+            instruction: `
+                <h3>Step 9: Launch the Instance</h3>
+                <p>Scroll to the bottom of the page.</p>
+                <p>Click <strong>Launch Instance</strong>.</p>
+                <p>You will see a message saying the instance was launched successfully.</p>
+            `
+        },
+        {
+            instruction: `
+                <h2>PART 3 — Connect to EC2 Instance</h2>
+                <h3>Step 10: Open Instance List</h3>
+                <ol>
+                    <li>In the EC2 dashboard click <strong>Instances</strong> in the left menu.</li>
+                    <li>You will see the instance list.</li>
+                </ol>
+                <p>Locate the instance named:</p>
+            `,
+            code: 'machine1',
+            codeLanguage: ''
+        },
+        {
+            instruction: `
+                <h3>Step 11: Open Instance Details</h3>
+                <ol>
+                    <li>Click the <strong>Instance ID</strong> of machine1.</li>
+                </ol>
+                <p>This opens the instance details page.</p>
+            `
+        },
+        {
+            instruction: `
+                <h3>Step 12: Connect to the Instance</h3>
+                <ol>
+                    <li>Click the <strong>Connect</strong> button at the top.</li>
+                    <li>Choose <strong>EC2 Instance Connect</strong>.</li>
+                    <li>Click <strong>Connect</strong>.</li>
+                </ol>
+                <p>A terminal window will open inside the browser.</p>
+                <p>You are now connected to the EC2 server.</p>
+            `
+        },
+        {
+            instruction: `
+                <h2>PART 4 — Install and Configure Web Server</h2>
+                <p>Now we will install Apache web server and deploy a website template.</p>
+            `
+        },
+        {
+            instruction: `
+                <h3>Step 13: Switch to Root User</h3>
+                <p>In the terminal type the following command:</p>
+            `,
+            code: 'sudo su -',
+            codeLanguage: 'bash'
+        },
+        {
+            instruction: `
+                <p>Press <strong>Enter</strong>.</p>
+            `
+        },
+        {
+            instruction: `
+                <h3>Step 14: Update System Packages</h3>
+                <p>Type the following command:</p>
+            `,
+            code: 'yum update -y',
+            codeLanguage: 'bash'
+        },
+        {
+            instruction: `
+                <p>Press <strong>Enter</strong>.</p>
+            `
+        },
+        {
+            instruction: `
+                <h3>Step 15: Install Apache Web Server</h3>
+                <p>Type the following command:</p>
+            `,
+            code: 'yum install -y httpd',
+            codeLanguage: 'bash'
+        },
+        {
+            instruction: `
+                <p>Press <strong>Enter</strong>.</p>
+                <p>This installs the Apache web server.</p>
+            `
+        },
+        {
+            instruction: `
+                <h3>Step 16: Check Apache Status</h3>
                 <p>Type:</p>
+            `,
+            code: 'systemctl status httpd',
+            codeLanguage: 'bash'
+        },
+        {
+            instruction: `
+                <p>Press <strong>Enter</strong>.</p>
+                <p>You will see the service status.</p>
+            `
+        },
+        {
+            instruction: `
+                <h2>PART 5 — Download Website Template</h2>
+                <h3>Step 17: Create a Temporary Folder</h3>
+                <p>Type:</p>
+            `,
+            code: 'mkdir temp',
+            codeLanguage: 'bash'
+        },
+        {
+            instruction: `
+                <p>Press <strong>Enter</strong>.</p>
+            `
+        },
+        {
+            instruction: `
+                <h3>Step 18: Enter the Folder</h3>
+                <p>Type:</p>
+            `,
+            code: 'cd temp',
+            codeLanguage: 'bash'
+        },
+        {
+            instruction: `
+                <p>Press <strong>Enter</strong>.</p>
+            `
+        },
+        {
+            instruction: `
+                <h3>Step 19: Download Website Template</h3>
+                <p>Type the following command:</p>
+            `,
+            code: 'wget -O edu.zip https://templatemo.com/download/templatemo_569_edu_meeting',
+            codeLanguage: 'bash'
+        },
+        {
+            instruction: `
+                <p>Press <strong>Enter</strong>.</p>
+                <p>This downloads a website template file.</p>
+            `
+        },
+        {
+            instruction: `
+                <h3>Step 20: Extract the Template</h3>
+                <p>Type:</p>
+            `,
+            code: 'unzip edu.zip',
+            codeLanguage: 'bash'
+        },
+        {
+            instruction: `
+                <p>Press <strong>Enter</strong>.</p>
+            `
+        },
+        {
+            instruction: `
+                <h3>Step 21: Open Extracted Folder</h3>
+                <p>Type:</p>
+            `,
+            code: 'cd templatemo_569_edu_meeting',
+            codeLanguage: 'bash'
+        },
+        {
+            instruction: `
+                <p>Press <strong>Enter</strong>.</p>
+            `
+        },
+        {
+            instruction: `
+                <h2>PART 6 — Deploy Website Files</h2>
+                <h3>Step 22: Move Website Files to Web Server Directory</h3>
+                <p>Type:</p>
+            `,
+            code: 'mv * /var/www/html/',
+            codeLanguage: 'bash'
+        },
+        {
+            instruction: `
+                <p>Press <strong>Enter</strong>.</p>
+                <p>This moves the website files to the Apache web server directory.</p>
+            `
+        },
+        {
+            instruction: `
+                <h3>Step 23: Restart Apache Server</h3>
+                <p>Type:</p>
+            `,
+            code: 'systemctl restart httpd',
+            codeLanguage: 'bash'
+        },
+        {
+            instruction: `
+                <p>Press <strong>Enter</strong>.</p>
+                <p>The website is now deployed.</p>
+            `
+        },
+        {
+            instruction: `
+                <h2>PART 7 — Access the Website</h2>
+                <h3>Step 24: Open the Website in Browser</h3>
+                <ol>
+                    <li>Go back to the EC2 Instances page.</li>
+                    <li>Copy the <strong>Public IPv4 Address</strong> of machine1.</li>
+                </ol>
+                <p>Open a new browser tab.</p>
+                <p>Paste the Public IP address:</p>
+            `,
+            code: 'http://PUBLIC-IP',
+            codeLanguage: ''
+        },
+        {
+            instruction: `
+                <p>Press <strong>Enter</strong>.</p>
+                <p>You will now see the deployed website template running on the EC2 server.</p>
+            `
+        },
+        {
+            instruction: `
+                <h2>Result</h2>
+                <p>You have successfully:</p>
+                <ul>
+                    <li>Created an EC2 instance</li>
+                    <li>Connected to the server</li>
+                    <li>Installed Apache Web Server</li>
+                    <li>Downloaded a website template</li>
+                    <li>Deployed the website on EC2</li>
+                    <li>Accessed the website using the public IP address</li>
+                </ul>
+            `
+        }
+    ]
+};
+
+const skill5 = {
+    title: 'Practical 5 — Create an S3 Bucket and Host a Static Website with and without CloudFront',
+    steps: [
+        {
+            instruction: `
+                <h3>Objective</h3>
+                <p>In this experiment you will create an Amazon S3 bucket, upload website files, enable static website hosting, and access the website using both S3 and CloudFront.</p>
+            `
+        },
+        {
+            instruction: `
+                <h2>PART 1 — Login to AWS Console</h2>
+                <h3>Step 1: Open AWS Website</h3>
+                <ol>
+                    <li>Open <strong>Google Chrome</strong> on your laptop.</li>
+                    <li>In the browser address bar type:</li>
+                </ol>
+            `,
+            code: 'https://aws.amazon.com',
+            codeLanguage: ''
+        },
+        {
+            instruction: `
+                <ol start="3">
+                    <li>Press <strong>Enter</strong>.</li>
+                </ol>
+                <p>The AWS homepage will appear.</p>
+                <ol start="4">
+                    <li>In the top right corner click <strong>Sign In</strong>.</li>
+                    <li>Click <strong>Sign in to Console</strong>.</li>
+                </ol>
+            `
+        },
+        {
+            instruction: `
+                <h3>Step 2: Login using Root User</h3>
+                <ol>
+                    <li>Select <strong>Root user</strong>.</li>
+                    <li>Enter the root email address.</li>
+                    <li>Click <strong>Next</strong>.</li>
+                    <li>Enter your password.</li>
+                    <li>Click <strong>Sign in</strong>.</li>
+                </ol>
+                <p>If MFA is enabled:</p>
+                <ol>
+                    <li>Enter the verification code.</li>
+                    <li>Click <strong>Sign in</strong>.</li>
+                </ol>
+                <p>You will now see the <strong>AWS Console Home Page</strong>.</p>
+            `
+        },
+        {
+            instruction: `
+                <h2>PART 2 — Create an S3 Bucket</h2>
+                <h3>Step 3: Open S3 Service</h3>
+                <ol>
+                    <li>At the top of the AWS console locate the search bar.</li>
+                    <li>Click inside the search bar.</li>
+                    <li>Type:</li>
+                </ol>
             `,
             code: 'S3',
             codeLanguage: ''
         },
         {
             instruction: `
-                <p>Click <strong>Amazon S3</strong>.</p>
+                <ol start="4">
+                    <li>From the search results click <strong>S3</strong>.</li>
+                </ol>
+                <p>The S3 dashboard will open.</p>
             `
         },
         {
             instruction: `
-                <h2>PART 4: Create S3 Bucket</h2>
-                <h3>Step 11: Create Bucket</h3>
-                <p>Click <strong>Create bucket</strong>.</p>
+                <h3>Step 4: Create Bucket</h3>
+                <ol>
+                    <li>On the S3 dashboard click <strong>Create bucket</strong>.</li>
+                </ol>
             `
         },
         {
             instruction: `
-                <h3>Step 12: Enter Bucket Name</h3>
-                <p>Bucket name:</p>
+                <h3>Step 5: Configure Bucket Name</h3>
+                <p>In the bucket creation page enter the bucket name.</p>
+                <p>Example:</p>
             `,
-            code: 'cisb1',
+            code: 'cisbucketslabs',
             codeLanguage: ''
         },
         {
             instruction: `
-                <p>⚠ Must be unique.</p>
+                <p><strong>Note:</strong> Bucket names must be globally unique.</p>
             `
         },
         {
             instruction: `
-                <h3>Step 13: Leave Settings Default</h3>
-                <p>Do not change any options.</p>
-                <p>Scroll down.</p>
+                <h3>Step 6: Create the Bucket</h3>
+                <p>Scroll to the bottom of the page.</p>
                 <p>Click <strong>Create bucket</strong>.</p>
-                <p>✅ Bucket created.</p>
+                <p>You will see a confirmation message saying the bucket was created successfully.</p>
             `
         },
         {
             instruction: `
-                <h2>PART 5: Upload First Image</h2>
-                <h3>Step 14: Open Bucket</h3>
-                <p>Click <strong>cisb1</strong>.</p>
+                <h2>PART 3 — Download Website Template</h2>
+                <h3>Step 7: Search for Free Website Templates</h3>
+                <p>Open a new browser tab.</p>
+                <ol>
+                    <li>Go to Google.</li>
+                    <li>Search for:</li>
+                </ol>
+            `,
+            code: 'css free templates',
+            codeLanguage: ''
+        },
+        {
+            instruction: `
+                <ol start="3">
+                    <li>Open the website <strong>templatemo.com</strong>.</li>
+                </ol>
             `
         },
         {
             instruction: `
-                <h3>Step 15: Upload File</h3>
-                <p>Click <strong>Upload</strong> → click <strong>Add files</strong>.</p>
-                <p>Select:</p>
-                <p><code>virat.jpg</code> (first image)</p>
+                <h3>Step 8: Select Template</h3>
+                <ol>
+                    <li>Click <strong>HTML Templates</strong>.</li>
+                    <li>Select the template named <strong>Winter Gallery</strong>.</li>
+                </ol>
+            `
+        },
+        {
+            instruction: `
+                <h3>Step 9: Download Template</h3>
+                <ol>
+                    <li>Click <strong>Download</strong>.</li>
+                    <li>The template file will download as a ZIP file.</li>
+                </ol>
+            `
+        },
+        {
+            instruction: `
+                <h3>Step 10: Extract Files</h3>
+                <ol>
+                    <li>Go to your <strong>Downloads</strong> folder.</li>
+                    <li>Right-click the downloaded ZIP file.</li>
+                    <li>Click <strong>Extract Here</strong> or <strong>Extract All</strong>.</li>
+                </ol>
+                <p>You will see a folder containing HTML, CSS, and image files.</p>
+            `
+        },
+        {
+            instruction: `
+                <h2>PART 4 — Upload Website Files to S3</h2>
+                <h3>Step 11: Open S3 Bucket</h3>
+                <p>Go back to the AWS S3 page.</p>
+                <ol>
+                    <li>Click the bucket name you created earlier.</li>
+                </ol>
+            `
+        },
+        {
+            instruction: `
+                <h3>Step 12: Upload Files</h3>
+                <ol>
+                    <li>Click <strong>Upload</strong>.</li>
+                    <li>Click <strong>Add files</strong>.</li>
+                </ol>
+            `
+        },
+        {
+            instruction: `
+                <h3>Step 13: Select Files</h3>
+                <p>Browse to the extracted template folder.</p>
+                <p>Select the following files (example):</p>
+            `,
+            code: 'index.html\nCSS folder\nImages folder',
+            codeLanguage: ''
+        },
+        {
+            instruction: `
                 <p>Click <strong>Upload</strong>.</p>
+                <p>Wait until the upload process finishes.</p>
             `
         },
         {
             instruction: `
-                <h3>Step 16: View Uploaded Image</h3>
-                <p>Click the file name → click <strong>Open</strong>.</p>
-                <p>Image opens in browser.</p>
-                <p>Click <strong>Close</strong> to return.</p>
+                <h2>PART 5 — Enable Static Website Hosting</h2>
+                <h3>Step 14: Open Properties</h3>
+                <ol>
+                    <li>Inside the S3 bucket page click the <strong>Properties</strong> tab.</li>
+                </ol>
             `
         },
         {
             instruction: `
-                <h2>PART 6: Replace Image (Second Upload)</h2>
-                <h3>Step 17: Upload New Version</h3>
-                <p>Click <strong>Upload</strong> → <strong>Add files</strong>.</p>
-                <p>Select:</p>
-                <p><code>virat.jpg</code> (second image – Rohit)</p>
-                <p>Click <strong>Upload</strong>.</p>
+                <h3>Step 15: Enable Static Website Hosting</h3>
+                <p>Scroll down until you find <strong>Static website hosting</strong>.</p>
+                <ol>
+                    <li>Click <strong>Edit</strong>.</li>
+                    <li>Select <strong>Enable</strong>.</li>
+                </ol>
             `
         },
         {
             instruction: `
-                <h3>Step 18: Verify Replacement</h3>
-                <p>Click the file → click <strong>Open</strong>.</p>
-                <p>You will now see the new image.</p>
-                <p>This means file replaced.</p>
-            `
+                <h3>Step 16: Configure Website Settings</h3>
+                <p>Enter the following:</p>
+                <p><strong>Index document:</strong></p>
+            `,
+            code: 'index.html',
+            codeLanguage: ''
         },
         {
             instruction: `
-                <h2>PART 7: Upload Again to Create Another Replacement</h2>
-                <h3>Step 19:</h3>
-                <p>Upload <code>virat.jpg</code> again (any version).</p>
-                <p>File replaces again.</p>
-            `
+                <p><strong>Error document:</strong></p>
+            `,
+            code: 'index.html',
+            codeLanguage: ''
         },
         {
             instruction: `
-                <h2>PART 8: Enable Versioning</h2>
-                <p>Versioning allows storing previous versions.</p>
-                <h3>Step 20: Open Properties</h3>
-                <p>Go back to bucket page.</p>
-                <p>Click <strong>Properties</strong> tab.</p>
-            `
-        },
-        {
-            instruction: `
-                <h3>Step 21: Enable Versioning</h3>
-                <p>Scroll to <strong>Bucket Versioning</strong>.</p>
-                <p>Click <strong>Edit</strong>.</p>
-                <p>Select:</p>
-                <p>✔ <strong>Enable</strong></p>
                 <p>Click <strong>Save changes</strong>.</p>
             `
         },
         {
             instruction: `
-                <h2>PART 9: Upload File After Versioning Enabled</h2>
-                <h3>Step 22:</h3>
-                <p>Go back to <strong>Objects</strong> tab.</p>
-                <p>Click <strong>Upload</strong> → <strong>Add files</strong>.</p>
-                <p>Select <code>virat.jpg</code>.</p>
-                <p>Click <strong>Upload</strong>.</p>
+                <h3>Step 17: Open Website Link</h3>
+                <p>After enabling static hosting, AWS provides a <strong>Bucket Website Endpoint URL</strong>.</p>
+                <ol>
+                    <li>Copy the link.</li>
+                    <li>Open a new browser tab.</li>
+                    <li>Paste the link.</li>
+                </ol>
+                <p>Press <strong>Enter</strong>.</p>
+                <p>Your website will appear.</p>
             `
         },
         {
             instruction: `
-                <h3>Step 23: View File</h3>
-                <p>Open file → new version visible.</p>
+                <h2>PART 6 — Make Files Public</h2>
+                <h3>Step 18: Disable Block Public Access</h3>
+                <p>Go back to the bucket page.</p>
+                <ol>
+                    <li>Click the <strong>Permissions</strong> tab.</li>
+                    <li>Locate <strong>Block public access</strong>.</li>
+                    <li>Click <strong>Edit</strong>.</li>
+                </ol>
             `
         },
         {
             instruction: `
-                <h2>PART 10: View Older Versions</h2>
-                <h3>Step 24:</h3>
-                <p>Return to objects list.</p>
-                <p>Toggle:</p>
-                <p>✔ <strong>Show versions</strong></p>
+                <h3>Step 19: Allow Public Access</h3>
+                <p>Uncheck the options that block public access.</p>
+                <p>Tick the acknowledgment checkbox.</p>
+                <p>Click <strong>Save changes</strong>.</p>
             `
         },
         {
             instruction: `
-                <h3>Step 25:</h3>
-                <p>You will now see:</p>
-                <p>multiple versions of <code>virat.jpg</code></p>
+                <h3>Step 20: Change Object Ownership</h3>
+                <p>Scroll down to <strong>Object Ownership</strong>.</p>
+                <ol>
+                    <li>Click <strong>Edit</strong>.</li>
+                    <li>Select <strong>ACLs enabled</strong>.</li>
+                    <li>Save changes.</li>
+                </ol>
             `
         },
         {
             instruction: `
-                <h3>Step 26: Open Older Version</h3>
-                <p>Click older version → open.</p>
-                <p>Older image appears.</p>
+                <h3>Step 21: Make Files Public</h3>
+                <ol>
+                    <li>Go to the <strong>Objects</strong> tab.</li>
+                    <li>Select the files you uploaded.</li>
+                    <li>Click <strong>Actions</strong>.</li>
+                </ol>
+                <p>From the dropdown select <strong>Make public using ACL</strong>.</p>
+                <p>Confirm the action.</p>
             `
         },
         {
             instruction: `
-                <h2>PART 11: Delete Latest Version</h2>
-                <h3>Step 27:</h3>
-                <p>Select latest version checkbox.</p>
-                <p>Click <strong>Delete</strong>.</p>
-                <p>Type:</p>
+                <h3>Step 22: Refresh Website</h3>
+                <p>Return to the browser tab where the website link was opened.</p>
+                <p>Refresh the page.</p>
+                <p>Your static website will now load successfully.</p>
+            `
+        },
+        {
+            instruction: `
+                <h2>PART 7 — Create CloudFront Distribution</h2>
+                <h3>Step 23: Open CloudFront Service</h3>
+                <ol>
+                    <li>Open a new browser tab.</li>
+                    <li>In the AWS search bar type:</li>
+                </ol>
             `,
-            code: 'permanently delete',
+            code: 'CloudFront',
             codeLanguage: ''
         },
         {
             instruction: `
-                <p>Click <strong>Delete objects</strong>.</p>
+                <ol start="3">
+                    <li>Click <strong>CloudFront</strong>.</li>
+                </ol>
             `
         },
         {
             instruction: `
-                <h3>Step 28: Open Remaining Version</h3>
-                <p>Open remaining file.</p>
-                <p>Older version is restored.</p>
+                <h3>Step 24: Create Distribution</h3>
+                <ol>
+                    <li>Click <strong>Create Distribution</strong>.</li>
+                </ol>
             `
         },
         {
             instruction: `
-                <h2>PART 12: Upload Text File Version</h2>
-                <h3>Step 29: Create Text File</h3>
-                <p>Open Notepad.</p>
-                <p>Type:</p>
+                <h3>Step 25: Configure Distribution</h3>
+                <p>Enter the following details:</p>
+                <p><strong>Distribution name:</strong></p>
             `,
-            code: 'This is my text',
+            code: 'CIS-O1',
             codeLanguage: ''
         },
         {
             instruction: `
-                <p>Save as:</p>
+                <h3>Step 26: Select Origin</h3>
+                <p>For origin source:</p>
+                <ol>
+                    <li>Click <strong>Browse S3</strong>.</li>
+                    <li>Select your S3 bucket.</li>
+                </ol>
+            `
+        },
+        {
+            instruction: `
+                <h3>Step 27: Continue Configuration</h3>
+                <p>Keep the remaining options as default.</p>
+                <p>Click <strong>Next</strong>.</p>
+            `
+        },
+        {
+            instruction: `
+                <h3>Step 28: Create Distribution</h3>
+                <p>Review the configuration.</p>
+                <p>Click <strong>Create distribution</strong>.</p>
+                <p>CloudFront will begin deploying the distribution.</p>
+            `
+        },
+        {
+            instruction: `
+                <h2>PART 8 — Access Website using CloudFront</h2>
+                <h3>Step 29: Open Distribution</h3>
+                <ol>
+                    <li>Go to the <strong>Distributions</strong> page.</li>
+                    <li>Click the <strong>Distribution ID</strong> you created.</li>
+                </ol>
+            `
+        },
+        {
+            instruction: `
+                <h3>Step 30: Edit Default Root Object</h3>
+                <ol>
+                    <li>Click <strong>Edit</strong>.</li>
+                    <li>Enter:</li>
+                </ol>
             `,
-            code: 'CIS-Text.txt',
+            code: 'index.html',
             codeLanguage: ''
         },
         {
             instruction: `
-                <h3>Step 30: Create Second Version</h3>
-                <p>Create another text file with same name but different text.</p>
+                <ol start="3">
+                    <li>Click <strong>Save changes</strong>.</li>
+                </ol>
             `
         },
         {
             instruction: `
-                <h3>Step 31: Upload First File</h3>
-                <p>Upload <code>CIS-Text.txt</code>.</p>
-                <p>Open to verify.</p>
+                <h3>Step 31: Open CloudFront URL</h3>
+                <ol>
+                    <li>Copy the <strong>CloudFront domain name</strong>.</li>
+                    <li>Open a new browser tab.</li>
+                    <li>Paste the domain name.</li>
+                </ol>
+                <p>Press <strong>Enter</strong>.</p>
+                <p>Your website will now load using the <strong>CloudFront CDN</strong>.</p>
             `
         },
         {
             instruction: `
-                <h3>Step 32: Upload Second File</h3>
-                <p>Upload second version.</p>
-                <p>Open to see updated content.</p>
+                <h2>Result</h2>
+                <p>You have successfully:</p>
+                <ul>
+                    <li>Created an S3 bucket</li>
+                    <li>Uploaded website files</li>
+                    <li>Enabled static website hosting</li>
+                    <li>Hosted the website using S3</li>
+                    <li>Configured CloudFront distribution</li>
+                    <li>Accessed the website through CloudFront CDN</li>
+                </ul>
+            `
+        }
+    ]
+};
+
+
+const skill6 = {
+    title: 'Practical 6 — Configure Auto Scaling Group with Elastic Load Balancer',
+    steps: [
+        {
+            instruction: `
+                <h3>Objective</h3>
+                <p>In this experiment you will create EC2 instances, configure an Elastic Load Balancer, and set up an Auto Scaling Group to automatically maintain the required number of instances.</p>
             `
         },
         {
             instruction: `
-                <h3>Step 33: Show Versions</h3>
-                <p>Enable <strong>Show versions</strong> to see both versions.</p>
+                <h2>PART 1 — Login to AWS Console</h2>
+                <h3>Step 1: Open AWS Website</h3>
+                <ol>
+                    <li>Open <strong>Google Chrome</strong> on your computer.</li>
+                    <li>In the browser address bar type:</li>
+                </ol>
+            `,
+            code: 'https://aws.amazon.com',
+            codeLanguage: ''
+        },
+        {
+            instruction: `
+                <ol start="3">
+                    <li>Press <strong>Enter</strong>.</li>
+                </ol>
+                <p>The AWS homepage will appear.</p>
+                <ol start="4">
+                    <li>In the top right corner click <strong>Sign In</strong>.</li>
+                    <li>Click <strong>Sign in to Console</strong>.</li>
+                </ol>
             `
         },
         {
             instruction: `
-                <h2>FINAL RESULT</h2>
-                <p>✔ S3 bucket created</p>
-                <p>✔ file replaced multiple times</p>
-                <p>✔ versioning enabled</p>
-                <p>✔ older versions visible</p>
-                <p>✔ deleted version restored</p>
-                <p>✔ version control verified</p>
+                <h3>Step 2: Login using Root User</h3>
+                <ol>
+                    <li>Select <strong>Root user</strong>.</li>
+                    <li>Enter the AWS root email address.</li>
+                    <li>Click <strong>Next</strong>.</li>
+                    <li>Enter the password.</li>
+                    <li>Click <strong>Sign in</strong>.</li>
+                </ol>
+                <p>If MFA is enabled:</p>
+                <ol>
+                    <li>Enter the MFA verification code.</li>
+                    <li>Click <strong>Sign in</strong>.</li>
+                </ol>
+                <p>You will now see the <strong>AWS Console Home Page</strong>.</p>
             `
         },
         {
             instruction: `
-                <h3>IMPORTANT NOTES</h3>
-                <p>✔ Versioning protects data from accidental deletion.</p>
-                <p>✔ Older versions remain stored.</p>
-                <p>✔ Useful for backup & recovery.</p>
+                <h2>PART 2 — Create First EC2 Instance</h2>
+                <h3>Step 3: Open EC2 Dashboard</h3>
+                <ol>
+                    <li>At the top of the AWS console click inside the search bar.</li>
+                    <li>Type:</li>
+                </ol>
+            `,
+            code: 'EC2',
+            codeLanguage: ''
+        },
+        {
+            instruction: `
+                <ol start="3">
+                    <li>Click <strong>EC2</strong> from the search results.</li>
+                </ol>
+                <p>The EC2 dashboard will open.</p>
+            `
+        },
+        {
+            instruction: `
+                <h3>Step 4: Launch New Instance</h3>
+                <ol>
+                    <li>Click <strong>Launch Instance</strong>.</li>
+                </ol>
+            `
+        },
+        {
+            instruction: `
+                <h3>Step 5: Configure Instance Name</h3>
+                <p>Enter the instance name:</p>
+            `,
+            code: 'machines1',
+            codeLanguage: ''
+        },
+        {
+            instruction: `
+                <h3>Step 6: Select Amazon Machine Image</h3>
+                <p>Scroll to <strong>Application and OS Images</strong>.</p>
+                <p>Click <strong>Browse more AMIs</strong> and select the first Amazon Linux image.</p>
+            `
+        },
+        {
+            instruction: `
+                <h3>Step 7: Select Instance Type</h3>
+                <p>Choose:</p>
+            `,
+            code: 't2.micro',
+            codeLanguage: ''
+        },
+        {
+            instruction: `
+                <p>or</p>
+            `,
+            code: 't3.micro',
+            codeLanguage: ''
+        },
+        {
+            instruction: `
+                <h3>Step 8: Select Key Pair</h3>
+                <p>Under <strong>Key pair (login)</strong> choose the default key pair if available.</p>
+            `
+        },
+        {
+            instruction: `
+                <h3>Step 9: Configure Security Group</h3>
+                <p>Allow the following ports:</p>
+                <p>SSH — Port 22</p>
+                <p>HTTP — Port 80</p>
+            `
+        },
+        {
+            instruction: `
+                <h3>Step 10: Add User Data Script</h3>
+                <p>Scroll down to <strong>Advanced details</strong>.</p>
+                <p>Find the <strong>User data</strong> section.</p>
+                <p>Paste the following script:</p>
+            `,
+            code: '#!/bin/bash\nsudo yum update -y\nsudo yum install -y httpd.x86_64\nsudo service httpd start\nsudo service httpd enable\necho "\nWelcome to AWS class-Machines1\n" | sudo tee /var/www/html/index.html',
+            codeLanguage: 'bash'
+        },
+        {
+            instruction: `
+                <h3>Step 11: Launch Instance</h3>
+                <p>Scroll down and click <strong>Launch Instance</strong>.</p>
+            `
+        },
+        {
+            instruction: `
+                <h2>PART 3 — Create Second EC2 Instance</h2>
+                <h3>Step 12: Launch Another Instance</h3>
+                <p>Repeat the same steps to create another instance.</p>
+                <p>Instance name:</p>
+            `,
+            code: 'machines2',
+            codeLanguage: ''
+        },
+        {
+            instruction: `
+                <h3>Step 13: Add User Data Script for Second Instance</h3>
+                <p>In <strong>Advanced details</strong>, paste the following script:</p>
+            `,
+            code: '#!/bin/bash\nsudo yum update -y\nsudo yum install -y httpd.x86_64\nsudo service httpd start\nsudo service httpd enable\necho "\nWelcome to AWS class-Machines2\n" | sudo tee /var/www/html/index.html',
+            codeLanguage: 'bash'
+        },
+        {
+            instruction: `
+                <p>Click <strong>Launch Instance</strong>.</p>
+            `
+        },
+        {
+            instruction: `
+                <h2>PART 4 — Verify Both Instances</h2>
+                <h3>Step 14: Open Instances Page</h3>
+                <ol>
+                    <li>In the EC2 dashboard click <strong>Instances</strong>.</li>
+                </ol>
+                <p>You will see both instances:</p>
+                <p><code>machines1</code></p>
+                <p><code>machines2</code></p>
+            `
+        },
+        {
+            instruction: `
+                <h3>Step 15: Test Instance Websites</h3>
+                <ol>
+                    <li>Select <strong>machines1</strong>.</li>
+                    <li>Copy the <strong>Public IPv4 Address</strong>.</li>
+                    <li>Paste it into the browser.</li>
+                </ol>
+                <p>You will see:</p>
+                <p><strong>Welcome to AWS class-Machines1</strong></p>
+                <p>Repeat the same process for <strong>machines2</strong>.</p>
+            `
+        },
+        {
+            instruction: `
+                <h2>PART 5 — Create Load Balancer</h2>
+                <h3>Step 16: Open Load Balancers</h3>
+                <ol>
+                    <li>In the EC2 left menu scroll down.</li>
+                    <li>Click <strong>Load Balancers</strong>.</li>
+                </ol>
+            `
+        },
+        {
+            instruction: `
+                <h3>Step 17: Create Load Balancer</h3>
+                <p>Click <strong>Create Load Balancer</strong>.</p>
+                <p>Select the <strong>first option (Application Load Balancer)</strong>.</p>
+            `
+        },
+        {
+            instruction: `
+                <h3>Step 18: Configure Load Balancer</h3>
+                <p>Enter the name:</p>
+            `,
+            code: 'LB1',
+            codeLanguage: ''
+        },
+        {
+            instruction: `
+                <h3>Step 19: Select Availability Zones</h3>
+                <p>Select all available Availability Zones.</p>
+            `
+        },
+        {
+            instruction: `
+                <h3>Step 20: Select Security Group</h3>
+                <p>Choose the existing security group such as:</p>
+            `,
+            code: 'launch-wizard-6',
+            codeLanguage: ''
+        },
+        {
+            instruction: `
+                <h2>PART 6 — Create Target Group</h2>
+                <h3>Step 21: Create Target Group</h3>
+                <p>Click <strong>Create target group</strong>.</p>
+                <p>Enter the following:</p>
+                <p><strong>Target group name:</strong></p>
+            `,
+            code: 'Group1',
+            codeLanguage: ''
+        },
+        {
+            instruction: `
+                <p><strong>Protocol:</strong> HTTP</p>
+                <p><strong>Port:</strong> 80</p>
+            `
+        },
+        {
+            instruction: `
+                <h3>Step 22: Register Targets</h3>
+                <p>Select the instances:</p>
+                <p><code>machines1</code></p>
+                <p><code>machines2</code></p>
+                <p>Click <strong>Include as pending below</strong>.</p>
+                <p>Click <strong>Register pending targets</strong>.</p>
+            `
+        },
+        {
+            instruction: `
+                <h3>Step 23: Return to Load Balancer Setup</h3>
+                <p>Go back to the Load Balancer creation page.</p>
+                <p>Select the target group:</p>
+                <p><strong>Group1</strong></p>
+                <p>Click <strong>Create Load Balancer</strong>.</p>
+            `
+        },
+        {
+            instruction: `
+                <h2>PART 7 — Verify Load Balancer</h2>
+                <h3>Step 24: Wait for Health Check</h3>
+                <ol>
+                    <li>Open <strong>Target Groups</strong>.</li>
+                    <li>Refresh until the instances show <strong>Healthy</strong>.</li>
+                </ol>
+            `
+        },
+        {
+            instruction: `
+                <h3>Step 25: Access Load Balancer</h3>
+                <ol>
+                    <li>Go back to <strong>Load Balancers</strong>.</li>
+                    <li>Select <strong>LB1</strong>.</li>
+                </ol>
+                <p>Copy the <strong>DNS name</strong>.</p>
+                <p>Paste it in the browser.</p>
+                <p>You will see the web page.</p>
+                <p>Refreshing the page will switch between machines1 and machines2.</p>
+            `
+        },
+        {
+            instruction: `
+                <h2>PART 8 — Create Launch Template</h2>
+                <h3>Step 26: Create Launch Template</h3>
+                <ol>
+                    <li>In EC2 left menu click <strong>Launch Templates</strong>.</li>
+                    <li>Click <strong>Create Launch Template</strong>.</li>
+                </ol>
+            `
+        },
+        {
+            instruction: `
+                <h3>Step 27: Configure Template</h3>
+                <p><strong>Template name:</strong></p>
+            `,
+            code: 'template1',
+            codeLanguage: ''
+        },
+        {
+            instruction: `
+                <p>Select: <strong>Amazon Linux AMI</strong></p>
+                <p>Instance type: <code>t2.micro</code></p>
+                <p>Security group: <code>launch-wizard-6</code></p>
+            `
+        },
+        {
+            instruction: `
+                <h3>Step 28: Add User Data Script</h3>
+                <p>Paste the following script:</p>
+            `,
+            code: '#!/bin/bash\nsudo yum update -y\nsudo yum install -y httpd.x86_64\nsudo service httpd start\nsudo service httpd enable\necho "\nWelcome to AWS class-Machines 3&4\n" | sudo tee /var/www/html/index.html',
+            codeLanguage: 'bash'
+        },
+        {
+            instruction: `
+                <p>Click <strong>Create Launch Template</strong>.</p>
+            `
+        },
+        {
+            instruction: `
+                <h2>PART 9 — Create Auto Scaling Group</h2>
+                <h3>Step 29: Create Auto Scaling Group</h3>
+                <ol>
+                    <li>Go to <strong>Auto Scaling Groups</strong>.</li>
+                    <li>Click <strong>Create Auto Scaling Group</strong>.</li>
+                </ol>
+            `
+        },
+        {
+            instruction: `
+                <h3>Step 30: Configure Group</h3>
+                <p>Enter the name:</p>
+            `,
+            code: 'auto-scaling-name',
+            codeLanguage: ''
+        },
+        {
+            instruction: `
+                <p>Select the launch template:</p>
+                <p><strong>template1</strong></p>
+            `
+        },
+        {
+            instruction: `
+                <h3>Step 31: Select Availability Zones</h3>
+                <p>Select all available Availability Zones.</p>
+                <p>Click <strong>Next</strong>.</p>
+            `
+        },
+        {
+            instruction: `
+                <h3>Step 32: Attach Load Balancer</h3>
+                <p>Choose:</p>
+                <p><strong>Attach to an existing load balancer</strong></p>
+                <p>Select:</p>
+                <p><strong>LB1</strong></p>
+            `
+        },
+        {
+            instruction: `
+                <h3>Step 33: Configure Capacity</h3>
+                <p><strong>Desired capacity:</strong> 2</p>
+                <p><strong>Minimum capacity:</strong> 2</p>
+                <p>Click <strong>Next</strong>.</p>
+            `
+        },
+        {
+            instruction: `
+                <h3>Step 34: Create Auto Scaling Group</h3>
+                <p>Continue clicking <strong>Next</strong> until the final page appears.</p>
+                <p>Click <strong>Create Auto Scaling Group</strong>.</p>
+            `
+        },
+        {
+            instruction: `
+                <h2>PART 10 — Test Auto Scaling</h2>
+                <h3>Step 35: Register New Instances</h3>
+                <ol>
+                    <li>Go to <strong>Target Groups</strong>.</li>
+                    <li>Click <strong>Register targets</strong>.</li>
+                    <li>Include new instances as pending.</li>
+                </ol>
+            `
+        },
+        {
+            instruction: `
+                <h3>Step 36: Verify Load Balancer Again</h3>
+                <ol>
+                    <li>Copy the Load Balancer DNS.</li>
+                    <li>Paste it into the browser.</li>
+                </ol>
+                <p>Refresh multiple times to see different instance responses.</p>
+            `
+        },
+        {
+            instruction: `
+                <h2>PART 11 — Clean Up Resources</h2>
+                <p>To avoid AWS charges delete the resources.</p>
+                <p>Delete in the following order:</p>
+                <ol>
+                    <li>Auto Scaling Group</li>
+                    <li>Load Balancer</li>
+                    <li>Target Groups</li>
+                    <li>Launch Templates</li>
+                    <li>EC2 Instances</li>
+                </ol>
+            `
+        },
+        {
+            instruction: `
+                <h2>Result</h2>
+                <p>You have successfully:</p>
+                <ul>
+                    <li>Created EC2 instances</li>
+                    <li>Configured an Application Load Balancer</li>
+                    <li>Created a Launch Template</li>
+                    <li>Configured Auto Scaling Group</li>
+                    <li>Verified load balancing across instances</li>
+                </ul>
             `
         }
     ]
 };
 
 const skill7 = {
-    title: 'Skill 7 — Automatically Copy Files Between S3 Buckets Using Lambda',
+    title: 'Practical 7 — Create a Lambda Function Triggered by S3 Object Upload and View Logs in CloudWatch',
     steps: [
         {
             instruction: `
                 <h3>Objective</h3>
-                <p>When a file is uploaded to one S3 bucket, a Lambda function automatically copies it to another bucket.</p>
+                <p>In this experiment you will create an S3 bucket, configure a Lambda function that triggers whenever a file is uploaded to the bucket, and observe the execution logs using CloudWatch.</p>
             `
         },
         {
             instruction: `
-                <h2>PART 1: Login to AWS Console</h2>
-                <h3>Step 1: Open Browser</h3>
-                <p>Turn on your laptop.</p>
-                <p>Open <strong>Google Chrome</strong>.</p>
-            `
-        },
-        {
-            instruction: `
-                <h3>Step 2: Open AWS Website</h3>
-                <p>Click address bar.</p>
-                <p>Type:</p>
+                <h2>PART 1 — Login to AWS Console</h2>
+                <h3>Step 1: Open AWS Website</h3>
+                <ol>
+                    <li>Open <strong>Google Chrome</strong> on your laptop.</li>
+                    <li>In the browser address bar type:</li>
+                </ol>
             `,
             code: 'https://aws.amazon.com',
             codeLanguage: ''
         },
         {
             instruction: `
-                <p>Press <strong>Enter</strong>.</p>
+                <ol start="3">
+                    <li>Press <strong>Enter</strong>.</li>
+                </ol>
+                <p>The AWS homepage will appear.</p>
+                <ol start="4">
+                    <li>In the top right corner click <strong>Sign In</strong>.</li>
+                    <li>Click <strong>Sign in to Console</strong>.</li>
+                </ol>
             `
         },
         {
             instruction: `
-                <h3>Step 3: Sign in</h3>
-                <p>Click <strong>Sign In</strong> (top right).</p>
-                <p>Click <strong>Sign in to Console</strong>.</p>
-                <p>Select <strong>Root user</strong>.</p>
-                <p>Enter email → <strong>Next</strong>.</p>
-                <p>Enter password → <strong>Sign in</strong>.</p>
-                <p>Enter OTP if asked.</p>
-                <p>✅ AWS Console Home appears.</p>
+                <h3>Step 2: Login using Root User</h3>
+                <ol>
+                    <li>Select <strong>Root user</strong>.</li>
+                    <li>Enter the AWS root email address.</li>
+                    <li>Click <strong>Next</strong>.</li>
+                    <li>Enter your password.</li>
+                    <li>Click <strong>Sign in</strong>.</li>
+                </ol>
+                <p>If Multi-Factor Authentication is enabled:</p>
+                <ol>
+                    <li>Enter the MFA code from your authentication device.</li>
+                    <li>Click <strong>Sign in</strong>.</li>
+                </ol>
+                <p>You will now see the <strong>AWS Console Home Page</strong>.</p>
             `
         },
         {
             instruction: `
-                <h2>PART 2: Create Source and Destination Buckets</h2>
-                <p>We need two buckets:</p>
-                <p>• one to upload files</p>
-                <p>• one to receive copied files</p>
-                <h3>Create Source Bucket</h3>
-                <h3>Step 4: Open S3 Service</h3>
-                <p>Click search bar.</p>
-                <p>Type:</p>
+                <h2>PART 2 — Create an S3 Bucket</h2>
+                <h3>Step 3: Open S3 Service</h3>
+                <ol>
+                    <li>At the top of the AWS console click inside the search bar.</li>
+                    <li>Type:</li>
+                </ol>
             `,
             code: 'S3',
             codeLanguage: ''
         },
         {
             instruction: `
-                <p>Click <strong>Amazon S3</strong>.</p>
+                <ol start="3">
+                    <li>From the search results click <strong>S3</strong>.</li>
+                </ol>
+                <p>The S3 dashboard will open.</p>
             `
         },
         {
             instruction: `
-                <h3>Step 5: Create Bucket</h3>
+                <h3>Step 4: Create Bucket</h3>
+                <ol>
+                    <li>Click <strong>Create bucket</strong>.</li>
+                </ol>
+            `
+        },
+        {
+            instruction: `
+                <h3>Step 5: Configure Bucket Name</h3>
+                <p>Enter the bucket name.</p>
+                <p>Example:</p>
+            `,
+            code: 'cisskill7',
+            codeLanguage: ''
+        },
+        {
+            instruction: `
+                <p>If the name already exists, change it slightly.</p>
+                <p>Example:</p>
+            `,
+            code: 'test_cc990',
+            codeLanguage: ''
+        },
+        {
+            instruction: `
+                <h3>Step 6: Configure Object Ownership</h3>
+                <p>Scroll down to <strong>Object Ownership</strong>.</p>
+                <p>Select:</p>
+                <p><strong>ACLs enabled</strong></p>
+            `
+        },
+        {
+            instruction: `
+                <h3>Step 7: Configure Public Access</h3>
+                <p>Scroll to <strong>Block Public Access Settings</strong>.</p>
+                <ol>
+                    <li>Uncheck <strong>Block all public access</strong>.</li>
+                    <li>Tick the <strong>Acknowledgement box</strong> confirming that the bucket will allow public access.</li>
+                </ol>
+            `
+        },
+        {
+            instruction: `
+                <h3>Step 8: Create the Bucket</h3>
+                <p>Scroll to the bottom of the page.</p>
                 <p>Click <strong>Create bucket</strong>.</p>
+                <p>The bucket will now be created successfully.</p>
             `
         },
         {
             instruction: `
-                <h3>Step 6: Enter Bucket Name</h3>
-                <p>Bucket name:</p>
+                <h2>PART 3 — Create Lambda Function</h2>
+                <h3>Step 9: Open Duplicate AWS Window</h3>
+                <ol>
+                    <li>Right-click the AWS console tab.</li>
+                    <li>Click <strong>Duplicate Tab</strong>.</li>
+                </ol>
+                <p>This helps you work with two AWS services at the same time.</p>
+            `
+        },
+        {
+            instruction: `
+                <h3>Step 10: Open Lambda Service</h3>
+                <p>In the duplicated window:</p>
+                <ol>
+                    <li>Click the search bar.</li>
+                    <li>Type:</li>
+                </ol>
             `,
-            code: 'source-bucket-rbingu',
+            code: 'Lambda',
             codeLanguage: ''
         },
         {
             instruction: `
-                <p>⚠ name must be globally unique.</p>
-                <p>Scroll down → click <strong>Create bucket</strong>.</p>
+                <ol start="3">
+                    <li>Click <strong>Lambda</strong>.</li>
+                </ol>
             `
         },
         {
             instruction: `
-                <h3>Create Destination Bucket</h3>
-                <h3>Step 7:</h3>
-                <p>Click <strong>Create bucket</strong> again.</p>
-                <p>Bucket name:</p>
+                <h3>Step 11: Create Lambda Function</h3>
+                <ol>
+                    <li>Click <strong>Create function</strong>.</li>
+                    <li>Select <strong>Author from scratch</strong>.</li>
+                </ol>
+            `
+        },
+        {
+            instruction: `
+                <h3>Step 12: Configure Function Details</h3>
+                <p>Enter the following details.</p>
+                <p><strong>Function name:</strong></p>
             `,
-            code: 'destination-bucket-rbingu',
+            code: 'fun1',
             codeLanguage: ''
         },
         {
             instruction: `
-                <p>Click <strong>Create bucket</strong>.</p>
-                <p>✅ Two buckets created.</p>
-            `
-        },
-        {
-            instruction: `
-                <h2>PART 3: Create IAM Role for Lambda</h2>
-                <p>Lambda needs permission to read & write S3.</p>
-                <h3>Step 8: Open IAM</h3>
-                <p>Search <strong>IAM</strong> in top search bar.</p>
-                <p>Click <strong>IAM</strong>.</p>
-            `
-        },
-        {
-            instruction: `
-                <h3>Step 9: Create Role</h3>
-                <p>Click <strong>Roles</strong> (left menu).</p>
-                <p>Click <strong>Create role</strong>.</p>
-            `
-        },
-        {
-            instruction: `
-                <h3>Step 10: Select Trusted Entity</h3>
-                <p>Choose:</p>
-                <p>✔ <strong>AWS service</strong></p>
-                <p>Use case:</p>
-                <p>✔ <strong>Lambda</strong></p>
-                <p>Click <strong>Next</strong>.</p>
-            `
-        },
-        {
-            instruction: `
-                <h3>Step 11: Attach Permissions</h3>
-                <p>Search and select:</p>
-                <p>✔ <code>AWSLambdaBasicExecutionRole</code></p>
-                <p>✔ <code>AmazonS3ReadOnlyAccess</code></p>
-                <p>Click <strong>Next</strong>.</p>
-            `
-        },
-        {
-            instruction: `
-                <h3>Step 12: Name Role</h3>
-                <p>Role name:</p>
+                <p><strong>Runtime:</strong></p>
             `,
-            code: 'LambdaS3Role',
+            code: 'Python 3.14',
             codeLanguage: ''
         },
         {
             instruction: `
-                <p>Click <strong>Create role</strong>.</p>
+                <h3>Step 13: Configure Execution Role</h3>
+                <p>Scroll to <strong>Permissions</strong>.</p>
+                <p>Select the third option:</p>
+                <p><strong>Create a new role from AWS policy templates</strong></p>
             `
         },
         {
             instruction: `
-                <h2>PART 4: Add Inline Policy for Copy Permission</h2>
-                <h3>Step 13: Open Role</h3>
-                <p>Click <strong>LambdaS3Role</strong>.</p>
-            `
-        },
-        {
-            instruction: `
-                <h3>Step 14: Add Inline Policy</h3>
-                <p>Click <strong>Add permissions</strong>.</p>
-                <p>Click <strong>Create inline policy</strong>.</p>
-                <p>Click <strong>JSON</strong> tab.</p>
-                <p>Delete existing text.</p>
-            `
-        },
-        {
-            instruction: `
-                <h3>Step 15: Paste Policy</h3>
+                <h3>Step 14: Create Role</h3>
+                <p><strong>Role name:</strong></p>
             `,
-            code: `{
-  "Version": "2012-10-17",
-  "Statement": [
-    {
-      "Effect": "Allow",
-      "Action": ["s3:GetObject"],
-      "Resource": "arn:aws:s3:::source-bucket-rbingu/*"
-    },
-    {
-      "Effect": "Allow",
-      "Action": ["s3:PutObject"],
-      "Resource": "arn:aws:s3:::destination-bucket-rbingu/*"
-    }
-  ]
-}`,
-            codeLanguage: 'json'
-        },
-        {
-            instruction: `
-                <h3>Step 16: Save Policy</h3>
-                <p>Click <strong>Next</strong> → Name:</p>
-            `,
-            code: 'S3CopyPolicy',
+            code: 's3readonly',
             codeLanguage: ''
         },
         {
             instruction: `
-                <p>Click <strong>Create policy</strong>.</p>
+                <p>Under <strong>Policy templates</strong>, search for:</p>
+                <p><strong>Amazon S3 object read only permissions</strong></p>
+                <p>Select this policy.</p>
             `
         },
         {
             instruction: `
-                <h2>PART 5: Create Lambda Function</h2>
-                <h3>Step 17: Open Lambda</h3>
-                <p>Search <strong>Lambda</strong>.</p>
-                <p>Click <strong>Lambda</strong>.</p>
-            `
-        },
-        {
-            instruction: `
-                <h3>Step 18: Create Function</h3>
+                <h3>Step 15: Create Function</h3>
                 <p>Click <strong>Create function</strong>.</p>
-                <p>Choose <strong>Author from scratch</strong>.</p>
-                <p>Fill:</p>
-                <ul>
-                    <li><strong>Function name</strong> → <code>S3UploadLogger</code></li>
-                    <li><strong>Runtime</strong> → <code>Python 3.x</code></li>
-                    <li><strong>Execution role</strong> → <code>Use existing role</code></li>
-                    <li><strong>Role</strong> → <code>LambdaS3Role</code></li>
-                </ul>
-                <p>Click <strong>Create function</strong>.</p>
+                <p>The Lambda function will now be created.</p>
             `
         },
         {
             instruction: `
-                <h2>PART 6: Add Lambda Code</h2>
-                <h3>Step 19: Scroll to Code Section</h3>
-                <p>Delete existing code.</p>
-            `
-        },
-        {
-            instruction: `
-                <h3>Step 20: Paste Code</h3>
-            `,
-            code: `import boto3
-import urllib.parse
-
-s3 = boto3.client('s3')
-
-def lambda_handler(event, context):
-    print("EVENT RECEIVED:", event)
-
-    source_bucket = event['Records'][0]['s3']['bucket']['name']
-    object_key = urllib.parse.unquote_plus(
-        event['Records'][0]['s3']['object']['key']
-    )
-
-    destination_bucket = 'destination-bucket-rbingu'
-
-    copy_source = {
-        'Bucket': source_bucket,
-        'Key': object_key
-    }
-
-    s3.copy_object(
-        CopySource=copy_source,
-        Bucket=destination_bucket,
-        Key=object_key
-    )
-
-    print("File copied successfully")
-
-    return "Success"`,
-            codeLanguage: 'python'
-        },
-        {
-            instruction: `
-                <h3>Step 21: Deploy Code</h3>
-                <p>Click <strong>Deploy</strong>.</p>
-            `
-        },
-        {
-            instruction: `
-                <h2>PART 7: Add S3 Trigger</h2>
-                <h3>Step 22: Add Trigger</h3>
-                <p>Scroll to <strong>Function overview</strong>.</p>
+                <h2>PART 4 — Configure S3 Trigger</h2>
+                <h3>Step 16: Add Trigger</h3>
+                <p>Scroll to the <strong>Function overview</strong> section.</p>
                 <p>Click <strong>Add trigger</strong>.</p>
             `
         },
         {
             instruction: `
-                <h3>Step 23: Configure Trigger</h3>
-                <p>Select:</p>
-                <ul>
-                    <li><strong>Trigger type</strong> → <code>S3</code></li>
-                    <li><strong>Bucket</strong> → <code>source-bucket-rbingu</code></li>
-                    <li><strong>Event type</strong> → <code>PUT (Object Created)</code></li>
-                    <li>Check → <strong>Enable trigger</strong></li>
-                </ul>
+                <h3>Step 17: Select Trigger Type</h3>
+                <p>From the trigger options choose:</p>
+                <p><strong>S3</strong></p>
+            `
+        },
+        {
+            instruction: `
+                <h3>Step 18: Configure S3 Trigger</h3>
+                <p>Select the S3 bucket created earlier.</p>
+                <p>Tick the <strong>Acknowledgement checkbox</strong>.</p>
                 <p>Click <strong>Add</strong>.</p>
+                <p>This means whenever a file is uploaded to the bucket, the Lambda function will run.</p>
             `
         },
         {
             instruction: `
-                <h2>PART 8: Test the Automation</h2>
-                <h3>Step 24: Upload File to Source Bucket</h3>
-                <p>Open <strong>S3</strong>.</p>
-                <p>Open <strong>source-bucket-rbingu</strong>.</p>
-                <p>Click <strong>Upload</strong> → <strong>Add files</strong>.</p>
-                <p>Select any file.</p>
+                <h2>PART 5 — Modify Lambda Code</h2>
+                <h3>Step 19: Edit Lambda Code</h3>
+                <p>Scroll down to the <strong>Code</strong> section.</p>
+                <p>You will see the default Lambda code.</p>
+                <p>Add the following line inside the function to print event information.</p>
+            `,
+            code: 'print(event)',
+            codeLanguage: 'python'
+        },
+        {
+            instruction: `
+                <p>Place this line inside the Lambda handler function.</p>
+            `
+        },
+        {
+            instruction: `
+                <h3>Step 20: Deploy Code</h3>
+                <p>Click the <strong>Deploy</strong> button.</p>
+                <p>This saves the changes to the Lambda function.</p>
+            `
+        },
+        {
+            instruction: `
+                <h2>PART 6 — Upload a File to Trigger Lambda</h2>
+                <h3>Step 21: Create a Test File</h3>
+                <ol>
+                    <li>Open <strong>Notepad</strong> on your computer.</li>
+                    <li>Type any text.</li>
+                </ol>
+                <p>Example:</p>
+            `,
+            code: 'This is a sample file.',
+            codeLanguage: ''
+        },
+        {
+            instruction: `
+                <h3>Step 22: Save the File</h3>
+                <p>Save the file as:</p>
+            `,
+            code: 'sample.txt',
+            codeLanguage: ''
+        },
+        {
+            instruction: `
+                <p>Save it on the desktop.</p>
+            `
+        },
+        {
+            instruction: `
+                <h3>Step 23: Upload File to S3</h3>
+                <ol>
+                    <li>Go back to the S3 bucket page.</li>
+                    <li>Click <strong>Upload</strong>.</li>
+                    <li>Click <strong>Add files</strong>.</li>
+                </ol>
+                <p>Select the file:</p>
+            `,
+            code: 'sample.txt',
+            codeLanguage: ''
+        },
+        {
+            instruction: `
                 <p>Click <strong>Upload</strong>.</p>
+                <p>Uploading this file triggers the Lambda function.</p>
             `
         },
         {
             instruction: `
-                <h2>PART 9: Verify File Copied Automatically</h2>
-                <h3>Step 25:</h3>
-                <p>Open <strong>destination-bucket-rbingu</strong>.</p>
-                <p>You will see the same file.</p>
-                <p>✅ Lambda copied it automatically.</p>
+                <h2>PART 7 — View CloudWatch Logs</h2>
+                <h3>Step 24: Open Lambda Monitoring</h3>
+                <p>Go back to the <strong>Lambda function page</strong>.</p>
+                <p>Click the <strong>Monitor</strong> tab.</p>
             `
         },
         {
             instruction: `
-                <h2>PART 10: Verify Logs (Optional)</h2>
-                <h3>Step 26: Open CloudWatch Logs</h3>
-                <p>Open Lambda function.</p>
-                <p>Click <strong>Monitor</strong> tab.</p>
-                <p>Click <strong>View logs in CloudWatch</strong>.</p>
-                <p>You will see execution logs.</p>
+                <h3>Step 25: View CloudWatch Logs</h3>
+                <p>Click:</p>
+                <p><strong>View CloudWatch logs</strong></p>
+                <p>You will be redirected to the CloudWatch service.</p>
             `
         },
         {
             instruction: `
-                <h2>FINAL RESULT</h2>
-                <p>✔ S3 trigger created</p>
-                <p>✔ Lambda executed automatically</p>
-                <p>✔ File copied to second bucket</p>
-                <p>✔ Logs recorded in CloudWatch</p>
+                <h3>Step 26: Open Log Stream</h3>
+                <p>Scroll down and select the latest <strong>Log Stream</strong>.</p>
+                <p>You will see the event data printed in the logs.</p>
+                <p>This confirms that the Lambda function executed successfully.</p>
             `
         },
         {
             instruction: `
-                <h3>IMPORTANT NOTES</h3>
-                <p>✔ Lambda runs automatically.</p>
-                <p>✔ No manual execution required.</p>
-                <p>✔ Useful for automation & workflows.</p>
+                <h2>PART 8 — Update Lambda Code to Read File Content</h2>
+                <h3>Step 27: Update Lambda Code</h3>
+                <p>Return to the Lambda <strong>Code</strong> section.</p>
+                <p>Replace the code with the following:</p>
+            `,
+            code: 'import json\nimport boto3\n\ndef lambda_handler(event, context):\n\n    s3 = boto3.client("s3")\n\n    bucketname = event["Records"][0]["s3"]["bucket"]["name"]\n    bucketobject = event["Records"][0]["s3"]["object"]["key"]\n\n    print(bucketname)\n    print(bucketobject)\n\n    response = s3.get_object(Bucket=bucketname, Key=bucketobject)\n\n    print(response)\n\n    data = response["Body"].read()\n\n    print(data)',
+            codeLanguage: 'python'
+        },
+        {
+            instruction: `
+                <h3>Step 28: Deploy Updated Code</h3>
+                <p>Click <strong>Deploy</strong>.</p>
+            `
+        },
+        {
+            instruction: `
+                <h2>PART 9 — Trigger Lambda Again</h2>
+                <h3>Step 29: Upload File Again</h3>
+                <p>Go back to the S3 bucket.</p>
+                <p>Upload the file <strong>sample.txt</strong> again.</p>
+            `
+        },
+        {
+            instruction: `
+                <h3>Step 30: View Updated Logs</h3>
+                <p>Return to the Lambda page.</p>
+                <p>Click <strong>Monitor → View CloudWatch logs</strong>.</p>
+                <p>Open the latest <strong>Log Stream</strong>.</p>
+                <p>You will now see the bucket name, file name, and file contents printed in the logs.</p>
+            `
+        },
+        {
+            instruction: `
+                <h2>Result</h2>
+                <p>You have successfully:</p>
+                <ul>
+                    <li>Created an S3 bucket</li>
+                    <li>Created a Lambda function</li>
+                    <li>Configured S3 trigger for Lambda</li>
+                    <li>Uploaded files to trigger Lambda execution</li>
+                    <li>Viewed Lambda logs in CloudWatch</li>
+                </ul>
             `
         }
     ]
 };
 
 const skill8 = {
-    title: 'Skill 8 — Build a Serverless Student API using DynamoDB, Lambda & API Gateway',
+    title: 'Practical 8 — Build Serverless CRUD API using Lambda, DynamoDB and API Gateway',
     steps: [
         {
             instruction: `
                 <h3>Objective</h3>
-                <p>Create a DynamoDB table, build a Lambda function to store and retrieve student data, create an API using API Gateway, and test it using Postman.</p>
+                <p>In this experiment you will create an IAM policy and role, configure a DynamoDB database, create a Lambda function, connect it with API Gateway, and test the API using Postman.</p>
             `
         },
         {
             instruction: `
-                <h2>PART 1: Login to AWS Console</h2>
-                <h3>Step 1: Open Browser</h3>
-                <p>Turn on your laptop.</p>
-                <p>Open <strong>Google Chrome</strong>.</p>
-            `
-        },
-        {
-            instruction: `
-                <h3>Step 2: Open AWS Website</h3>
-                <p>Click address bar.</p>
-                <p>Type:</p>
+                <h2>PART 1 — Login to AWS Console</h2>
+                <h3>Step 1: Open AWS Website</h3>
+                <ol>
+                    <li>Open <strong>Google Chrome</strong> on your computer.</li>
+                    <li>In the browser address bar type:</li>
+                </ol>
             `,
             code: 'https://aws.amazon.com',
             codeLanguage: ''
         },
         {
             instruction: `
-                <p>Press <strong>Enter</strong>.</p>
+                <ol start="3">
+                    <li>Press <strong>Enter</strong>.</li>
+                </ol>
+                <p>The AWS homepage will appear.</p>
+                <ol start="4">
+                    <li>In the top right corner click <strong>Sign In</strong>.</li>
+                    <li>Click <strong>Sign in to Console</strong>.</li>
+                </ol>
             `
         },
         {
             instruction: `
-                <h3>Step 3: Sign in</h3>
-                <p>Click <strong>Sign In</strong> (top right).</p>
-                <p>Click <strong>Sign in to Console</strong>.</p>
-                <p>Select <strong>Root user</strong>.</p>
-                <p>Enter email → <strong>Next</strong>.</p>
-                <p>Enter password → <strong>Sign in</strong>.</p>
-                <p>Enter OTP if asked.</p>
-                <p>✅ AWS Console opens.</p>
+                <h3>Step 2: Login using Root User</h3>
+                <ol>
+                    <li>Select <strong>Root user</strong>.</li>
+                    <li>Enter your AWS root email address.</li>
+                    <li>Click <strong>Next</strong>.</li>
+                    <li>Enter your password.</li>
+                    <li>Click <strong>Sign in</strong>.</li>
+                </ol>
+                <p>If MFA is enabled:</p>
+                <ol>
+                    <li>Enter the MFA verification code.</li>
+                    <li>Click <strong>Sign in</strong>.</li>
+                </ol>
+                <p>You will now see the <strong>AWS Console Home Page</strong>.</p>
             `
         },
         {
             instruction: `
-                <h2>PART 2: Create DynamoDB Table</h2>
-                <p>DynamoDB will store student records.</p>
-                <h3>Step 4: Open DynamoDB</h3>
-                <p>Click search bar.</p>
-                <p>Type:</p>
+                <h2>PART 2 — Create IAM Policy</h2>
+                <h3>Step 3: Open IAM Service</h3>
+                <ol>
+                    <li>Click the search bar at the top of the AWS console.</li>
+                    <li>Type:</li>
+                </ol>
             `,
-            code: 'DynamoDB',
+            code: 'IAM',
             codeLanguage: ''
         },
         {
             instruction: `
-                <p>Click <strong>DynamoDB</strong>.</p>
+                <ol start="3">
+                    <li>Click <strong>IAM</strong>.</li>
+                </ol>
+                <p>The IAM dashboard will open.</p>
             `
         },
         {
             instruction: `
-                <h3>Step 5: Create Table</h3>
-                <p>Click <strong>Create table</strong>.</p>
+                <h3>Step 4: Create New Policy</h3>
+                <ol>
+                    <li>In the left side menu click <strong>Policies</strong>.</li>
+                    <li>Click <strong>Create policy</strong>.</li>
+                </ol>
             `
         },
         {
             instruction: `
-                <h3>Step 6: Enter Table Details</h3>
-                <p>Fill:</p>
-                <ul>
-                    <li><strong>Table name</strong> → <code>StudentTable</code></li>
-                    <li><strong>Partition key</strong> → <code>id</code></li>
-                    <li><strong>Key type</strong> → <code>String</code></li>
-                </ul>
+                <h3>Step 5: Use JSON Policy Editor</h3>
+                <ol>
+                    <li>Select the <strong>JSON</strong> tab.</li>
+                    <li>Delete any existing content.</li>
+                    <li>Paste the following policy.</li>
+                </ol>
+            `,
+            code: '{\n  "Version": "2012-10-17",\n  "Statement": [\n    {\n      "Action": [\n        "dynamodb:PutItem",\n        "dynamodb:GetItem",\n        "dynamodb:UpdateItem",\n        "dynamodb:DeleteItem",\n        "dynamodb:Scan",\n        "dynamodb:Query"\n      ],\n      "Effect": "Allow",\n      "Resource": "*"\n    },\n    {\n      "Action": [\n        "logs:CreateLogGroup",\n        "logs:CreateLogStream",\n        "logs:PutLogEvents"\n      ],\n      "Effect": "Allow",\n      "Resource": "*"\n    }\n  ]\n}',
+            codeLanguage: 'json'
+        },
+        {
+            instruction: `
+                <h3>Step 6: Save the Policy</h3>
+                <ol>
+                    <li>Click <strong>Next</strong>.</li>
+                    <li>Enter the policy name:</li>
+                </ol>
+            `,
+            code: 'LambdaDynamoPolicy',
+            codeLanguage: ''
+        },
+        {
+            instruction: `
+                <ol start="3">
+                    <li>Click <strong>Create policy</strong>.</li>
+                </ol>
             `
         },
         {
             instruction: `
-                <h3>Step 7: Capacity Mode</h3>
+                <h2>PART 3 — Create IAM Role</h2>
+                <h3>Step 7: Create Role</h3>
+                <ol>
+                    <li>In the left IAM menu click <strong>Roles</strong>.</li>
+                    <li>Click <strong>Create role</strong>.</li>
+                </ol>
+            `
+        },
+        {
+            instruction: `
+                <h3>Step 8: Choose Trusted Entity</h3>
                 <p>Select:</p>
-                <p>✔ <strong>On-demand</strong></p>
-                <p>(This avoids capacity configuration.)</p>
-            `
-        },
-        {
-            instruction: `
-                <h3>Step 8: Create Table</h3>
-                <p>Scroll down → click <strong>Create table</strong>.</p>
-                <p>Wait until table status becomes <strong>Active</strong>.</p>
-            `
-        },
-        {
-            instruction: `
-                <h2>PART 3: Create IAM Role for Lambda</h2>
-                <p>Lambda needs permission to access DynamoDB and logs.</p>
-                <h3>Step 9: Open IAM</h3>
-                <p>Search <strong>IAM</strong> → click <strong>IAM</strong>.</p>
-            `
-        },
-        {
-            instruction: `
-                <h3>Step 10: Create Role</h3>
-                <p>Click <strong>Roles</strong>.</p>
-                <p>Click <strong>Create role</strong>.</p>
-            `
-        },
-        {
-            instruction: `
-                <h3>Step 11: Trusted Entity</h3>
-                <p>Select:</p>
-                <p>✔ <strong>AWS Service</strong></p>
-                <p>✔ <strong>Lambda</strong></p>
+                <p><strong>AWS Service</strong></p>
+                <p>Use case:</p>
+                <p><strong>Lambda</strong></p>
                 <p>Click <strong>Next</strong>.</p>
             `
         },
         {
             instruction: `
-                <h3>Step 12: Attach Policies</h3>
-                <p>Search and select:</p>
-                <p>✔ <code>AmazonDynamoDBFullAccess</code></p>
-                <p>✔ <code>AWSLambdaBasicExecutionRole</code></p>
+                <h3>Step 9: Attach Policy</h3>
+                <p>Search for the policy:</p>
+            `,
+            code: 'LambdaDynamoPolicy',
+            codeLanguage: ''
+        },
+        {
+            instruction: `
+                <p>Select it.</p>
                 <p>Click <strong>Next</strong>.</p>
             `
         },
         {
             instruction: `
-                <h3>Step 13: Name Role</h3>
+                <h3>Step 10: Configure Role Name</h3>
                 <p>Role name:</p>
             `,
             code: 'LambdaDynamoRole',
@@ -2395,467 +2812,512 @@ const skill8 = {
         },
         {
             instruction: `
-                <h2>PART 4: Create Lambda Function</h2>
-                <p>This function will store and retrieve student data.</p>
+                <h2>PART 4 — Create DynamoDB Table</h2>
+                <h3>Step 11: Open DynamoDB</h3>
+                <ol>
+                    <li>Click the search bar.</li>
+                    <li>Type:</li>
+                </ol>
+            `,
+            code: 'DynamoDB',
+            codeLanguage: ''
+        },
+        {
+            instruction: `
+                <ol start="3">
+                    <li>Click <strong>DynamoDB</strong>.</li>
+                </ol>
+            `
+        },
+        {
+            instruction: `
+                <h3>Step 12: Create Table</h3>
+                <ol>
+                    <li>Click <strong>Create table</strong>.</li>
+                </ol>
+            `
+        },
+        {
+            instruction: `
+                <h3>Step 13: Configure Table</h3>
+                <p><strong>Table name:</strong></p>
+            `,
+            code: 'lambda-apigateway',
+            codeLanguage: ''
+        },
+        {
+            instruction: `
+                <p><strong>Partition key:</strong></p>
+            `,
+            code: 'id',
+            codeLanguage: ''
+        },
+        {
+            instruction: `
+                <p><strong>Type:</strong> String</p>
+                <p>Leave all other settings as default.</p>
+                <p>Click <strong>Create table</strong>.</p>
+                <p>Wait until the table status becomes <strong>Active</strong>.</p>
+            `
+        },
+        {
+            instruction: `
+                <h2>PART 5 — Create Lambda Function</h2>
                 <h3>Step 14: Open Lambda</h3>
-                <p>Search <strong>Lambda</strong> → open <strong>Lambda</strong>.</p>
-            `
-        },
-        {
-            instruction: `
-                <h3>Step 15: Create Function</h3>
-                <p>Click <strong>Create function</strong>.</p>
-                <p>Choose:</p>
-                <p>✔ <strong>Author from scratch</strong></p>
-                <p>Fill:</p>
-                <ul>
-                    <li><strong>Function name</strong> → <code>StudentAPI</code></li>
-                    <li><strong>Runtime</strong> → <code>Python 3.x</code></li>
-                    <li><strong>Execution role</strong> → <code>Use existing role</code></li>
-                    <li><strong>Role</strong> → <code>LambdaDynamoRole</code></li>
-                </ul>
-                <p>Click <strong>Create function</strong>.</p>
-            `
-        },
-        {
-            instruction: `
-                <h2>PART 5: Add Lambda Code</h2>
-                <h3>Step 16: Scroll to Code Section</h3>
-                <p>Delete existing code.</p>
-            `
-        },
-        {
-            instruction: `
-                <h3>Step 17: Paste Lambda Code</h3>
-            `,
-            code: `import json
-import boto3
-import uuid
-from decimal import Decimal
-
-dynamodb = boto3.resource('dynamodb')
-table = dynamodb.Table('StudentTable')
-
-class DecimalEncoder(json.JSONEncoder):
-    def default(self, obj):
-        if isinstance(obj, Decimal):
-            return float(obj)
-        return super(DecimalEncoder, self).default(obj)
-
-def lambda_handler(event, context):
-    try:
-        http_method = event.get('httpMethod')
-
-        if http_method == 'POST':
-            body = json.loads(event.get('body', '{}'))
-            student_id = str(uuid.uuid4())
-
-            item = {
-                'id': student_id,
-                'name': body.get('name'),
-                'age': body.get('age')
-            }
-
-            table.put_item(Item=item)
-
-            return {
-                'statusCode': 201,
-                'body': json.dumps(item)
-            }
-
-        elif http_method == 'GET':
-            student_id = event.get('pathParameters', {}).get('id')
-
-            if not student_id:
-                return {
-                    'statusCode': 400,
-                    'body': json.dumps({"error": "Missing ID"})
-                }
-
-            response = table.get_item(Key={'id': student_id})
-            item = response.get('Item', {})
-
-            return {
-                'statusCode': 200,
-                'body': json.dumps(item, cls=DecimalEncoder)
-            }
-
-        else:
-            return {
-                'statusCode': 400,
-                'body': json.dumps({"error": "Unsupported method"})
-            }
-
-    except Exception as e:
-        return {
-            'statusCode': 500,
-            'body': json.dumps({"error": str(e)})
-        }`,
-            codeLanguage: 'python'
-        },
-        {
-            instruction: `
-                <h3>Step 18: Deploy Function</h3>
-                <p>Click <strong>Deploy</strong>.</p>
-            `
-        },
-        {
-            instruction: `
-                <h2>PART 6: Create REST API</h2>
-                <h3>Step 19: Open API Gateway</h3>
-                <p>Search <strong>API Gateway</strong> → open it.</p>
-            `
-        },
-        {
-            instruction: `
-                <h3>Step 20: Create API</h3>
-                <p>Click <strong>REST API</strong> → click <strong>Build</strong>.</p>
-            `
-        },
-        {
-            instruction: `
-                <h3>Step 21: Configure API</h3>
-                <p><strong>API name</strong> → <code>StudentAPI</code></p>
-                <p>Click <strong>Create API</strong>.</p>
-            `
-        },
-        {
-            instruction: `
-                <h2>PART 7: Create Resource & POST Method</h2>
-                <h3>Step 22: Create Resource</h3>
-                <p>Click <strong>Create Resource</strong>.</p>
-                <p>Resource name:</p>
-            `,
-            code: 'student',
-            codeLanguage: ''
-        },
-        {
-            instruction: `
-                <p>Click <strong>Create Resource</strong>.</p>
-            `
-        },
-        {
-            instruction: `
-                <h3>Step 23: Create POST Method</h3>
-                <p>Select <strong>student</strong> resource.</p>
-                <p>Click <strong>Create Method</strong> → choose <strong>POST</strong>.</p>
-                <p>✔ Enable Lambda Proxy Integration</p>
-                <p>✔ Choose Lambda → <code>StudentAPI</code></p>
-                <p>Click <strong>Create Method</strong>.</p>
-            `
-        },
-        {
-            instruction: `
-                <h2>PART 8: Create GET Method with ID</h2>
-                <h3>Step 24: Create Resource for ID</h3>
-                <p>Click <strong>Create Resource</strong>.</p>
-                <p>Resource name:</p>
-            `,
-            code: '{id}',
-            codeLanguage: ''
-        },
-        {
-            instruction: `
-                <p>Click <strong>Create Resource</strong>.</p>
-            `
-        },
-        {
-            instruction: `
-                <h3>Step 25: Create GET Method</h3>
-                <p>Select <strong>{id}</strong> resource.</p>
-                <p>Click <strong>Create Method</strong> → choose <strong>GET</strong>.</p>
-                <p>Enable Lambda proxy integration.</p>
-                <p>Select Lambda → <code>StudentAPI</code>.</p>
-                <p>Click <strong>Create Method</strong>.</p>
-            `
-        },
-        {
-            instruction: `
-                <h2>PART 9: Enable API Key Security</h2>
-                <h3>Step 26: Enable API Key Requirement</h3>
-                <p>Click <strong>POST</strong> → <strong>Method Request</strong> → <strong>Edit</strong>.</p>
-                <p>Set:</p>
-                <p><strong>API Key Required</strong> → <code>TRUE</code></p>
-                <p>Save.</p>
-                <p>Repeat same for <strong>GET</strong> method.</p>
-            `
-        },
-        {
-            instruction: `
-                <h3>Step 27: Create API Key</h3>
-                <p>Go to <strong>API Gateway</strong> → <strong>API Keys</strong>.</p>
-                <p>Click <strong>Create API Key</strong>.</p>
-                <p><strong>Name</strong> → <code>StudentKey</code></p>
-                <p>Click <strong>Save</strong>.</p>
-            `
-        },
-        {
-            instruction: `
-                <h3>Step 28: Create Usage Plan</h3>
-                <p>Go to <strong>Usage Plans</strong> → <strong>Create</strong>.</p>
-                <p><strong>Name</strong> → <code>StudentUsagePlan</code></p>
-                <p>Disable throttling & quota.</p>
-                <p>Click <strong>Create</strong>.</p>
-            `
-        },
-        {
-            instruction: `
-                <h3>Step 29: Attach API Stage</h3>
-                <p>Inside usage plan → click <strong>Add API Stage</strong>.</p>
-                <p>Select:</p>
-                <ul>
-                    <li><strong>API</strong> → <code>StudentAPI</code></li>
-                    <li><strong>Stage</strong> → <code>prod</code></li>
-                </ul>
-                <p>Click <strong>Add</strong>.</p>
-            `
-        },
-        {
-            instruction: `
-                <h3>Step 30: Attach API Key</h3>
-                <p>Click <strong>Add API Key</strong> → choose <strong>StudentKey</strong> → <strong>Add</strong>.</p>
-            `
-        },
-        {
-            instruction: `
-                <h2>PART 10: Deploy API</h2>
-                <h3>Step 31:</h3>
-                <p>Go to <strong>APIs</strong> → <strong>StudentAPI</strong>.</p>
-                <p>Click <strong>Deploy API</strong>.</p>
-                <p><strong>Stage</strong> → <code>New Stage</code></p>
-                <p><strong>Stage name</strong> → <code>prod</code></p>
-                <p>Click <strong>Deploy</strong>.</p>
-                <p>Copy the <strong>Invoke URL</strong>.</p>
-            `
-        },
-        {
-            instruction: `
-                <h2>PART 11: Test API Using Postman</h2>
-                <h3>Step 32: Test POST Request</h3>
-                <p>Open <strong>Postman</strong>.</p>
-                <p><strong>Method</strong> → <code>POST</code></p>
-                <p>URL:</p>
-            `,
-            code: 'InvokeURL/student',
-            codeLanguage: ''
-        },
-        {
-            instruction: `
-                <p>Go to <strong>Headers</strong>:</p>
-                <ul>
-                    <li><code>x-api-key</code> → paste API key</li>
-                    <li><code>Content-Type</code> → <code>application/json</code></li>
-                </ul>
-                <p>Go to <strong>Body</strong> → <strong>raw</strong> → <strong>JSON</strong>:</p>
-            `,
-            code: `{
-  "name": "Amit",
-  "age": 22
-}`,
-            codeLanguage: 'json'
-        },
-        {
-            instruction: `
-                <p>Click <strong>Send</strong>.</p>
-                <p>You will receive an <strong>id</strong>.</p>
-                <p>Copy this id.</p>
-            `
-        },
-        {
-            instruction: `
-                <h3>Step 33: Test GET Request</h3>
-                <p><strong>Method</strong> → <code>GET</code></p>
-                <p>URL:</p>
-            `,
-            code: 'InvokeURL/student/{paste-id}',
-            codeLanguage: ''
-        },
-        {
-            instruction: `
-                <p>Add headers again.</p>
-                <p>Click <strong>Send</strong>.</p>
-                <p>You will see student details.</p>
-            `
-        },
-        {
-            instruction: `
-                <h2>FINAL RESULT</h2>
-                <p>✔ DynamoDB table created</p>
-                <p>✔ Lambda function stores & retrieves data</p>
-                <p>✔ REST API created</p>
-                <p>✔ API secured with key</p>
-                <p>✔ Data stored & retrieved successfully</p>
-            `
-        },
-        {
-            instruction: `
-                <h3>IMPORTANT NOTES</h3>
-                <p>✔ Serverless architecture requires no servers.</p>
-                <p>✔ DynamoDB stores data.</p>
-                <p>✔ Lambda processes requests.</p>
-                <p>✔ API Gateway exposes API.</p>
-            `
-        }
-    ]
-};
-
-const skill9 = {
-    title: 'Skill 9 — Connect Two Lambda Functions Using AWS Step Functions',
-    steps: [
-        {
-            instruction: `
-                <h3>Objective</h3>
-                <p>Create two Lambda functions and connect them using AWS Step Functions so they run one after another automatically.</p>
-            `
-        },
-        {
-            instruction: `
-                <h3>🟢 BEFORE YOU START</h3>
-                <p>This experiment will:</p>
-                <p>✔ create two Lambda functions</p>
-                <p>✔ create a workflow (Step Function)</p>
-                <p>✔ run both functions automatically</p>
-                <p>✔ show execution results visually</p>
-            `
-        },
-        {
-            instruction: `
-                <h2>PART 1: Login to AWS Console</h2>
-                <h3>Step 1: Open Browser</h3>
-                <p>Turn on your laptop.</p>
-                <p>Open <strong>Google Chrome</strong>.</p>
-            `
-        },
-        {
-            instruction: `
-                <h3>Step 2: Open AWS Website</h3>
-                <p>Click the address bar.</p>
-                <p>Type:</p>
-            `,
-            code: 'https://aws.amazon.com',
-            codeLanguage: ''
-        },
-        {
-            instruction: `
-                <p>Press <strong>Enter</strong>.</p>
-            `
-        },
-        {
-            instruction: `
-                <h3>Step 3: Sign in to AWS</h3>
-                <p>Click <strong>Sign In</strong> (top right).</p>
-                <p>Click <strong>Sign in to Console</strong>.</p>
-                <p>Select <strong>Root user</strong>.</p>
-                <p>Enter email → click <strong>Next</strong>.</p>
-                <p>Enter password → click <strong>Sign in</strong>.</p>
-                <p>Enter OTP if asked.</p>
-                <p>✅ AWS Console Home appears.</p>
-            `
-        },
-        {
-            instruction: `
-                <h2>PART 2: Create First Lambda Function</h2>
-                <p>This function will display a message.</p>
-                <h3>Step 4: Open Lambda Service</h3>
-                <p>Move to the search bar at the top.</p>
-                <p>Click inside the search bar.</p>
-                <p>Type:</p>
+                <ol>
+                    <li>Click the AWS search bar.</li>
+                    <li>Type:</li>
+                </ol>
             `,
             code: 'Lambda',
             codeLanguage: ''
         },
         {
             instruction: `
-                <p>Click <strong>Lambda</strong>.</p>
-                <p>👉 Lambda dashboard opens.</p>
+                <ol start="3">
+                    <li>Click <strong>Lambda</strong>.</li>
+                </ol>
             `
         },
         {
             instruction: `
-                <h3>Step 5: Click Create Function</h3>
-                <p>Click <strong>Create function</strong>.</p>
+                <h3>Step 15: Create Function</h3>
+                <ol>
+                    <li>Click <strong>Create function</strong>.</li>
+                    <li>Select <strong>Author from scratch</strong>.</li>
+                </ol>
             `
         },
         {
             instruction: `
-                <h3>Step 6: Choose Function Type</h3>
-                <p>Make sure <strong>Author from scratch</strong> is selected.</p>
-            `
-        },
-        {
-            instruction: `
-                <h3>Step 7: Enter Function Details</h3>
-                <p>Function name:</p>
+                <h3>Step 16: Configure Lambda Function</h3>
+                <p><strong>Function name:</strong></p>
             `,
-            code: 'FirstLambda',
+            code: 'MyLambdaFunction',
             codeLanguage: ''
         },
         {
             instruction: `
-                <p>Runtime:</p>
+                <p><strong>Runtime:</strong></p>
             `,
             code: 'Python 3.x',
             codeLanguage: ''
         },
         {
             instruction: `
-                <p>Leave other settings default.</p>
+                <h3>Step 17: Configure Permissions</h3>
+                <p>Under <strong>Permissions</strong> select:</p>
+                <p><strong>Use existing role</strong></p>
+                <p>Select the role:</p>
+                <p><strong>LambdaDynamoRole</strong></p>
                 <p>Click <strong>Create function</strong>.</p>
             `
         },
         {
             instruction: `
-                <h3>Step 8: Scroll to Code Editor</h3>
-                <p>After creation, scroll down.</p>
-                <p>You will see a code editor.</p>
+                <h2>PART 6 — Add Lambda Code</h2>
+                <h3>Step 18: Open Code Editor</h3>
+                <p>Scroll down to the <strong>Code</strong> section.</p>
+                <p>Delete the existing code.</p>
             `
         },
         {
             instruction: `
-                <h3>Step 9: Replace Default Code</h3>
-                <p>Select all existing code.</p>
-                <p>Delete it.</p>
-                <p>Paste:</p>
+                <h3>Step 19: Paste Lambda Code</h3>
+                <p>Paste the following code:</p>
             `,
-            code: `def lambda_handler(event, context):
-    return {
-        "statusCode": 200,
-        "body": "Hello from First Lambda"
-    }`,
+            code: 'import boto3\nimport json\nfrom decimal import Decimal\n\ntable_name = "lambda-apigateway"\ndynamo = boto3.resource(\'dynamodb\').Table(table_name)\n\ndef create(payload):\n    return dynamo.put_item(Item=payload[\'Item\'])\n\ndef read(payload):\n    return dynamo.get_item(Key=payload[\'Key\'])\n\ndef update(payload):\n    return dynamo.update_item(**{\n        k: payload[k] for k in [\n            \'Key\',\n            \'UpdateExpression\',\n            \'ExpressionAttributeNames\',\n            \'ExpressionAttributeValues\'\n        ] if k in payload\n    })\n\ndef delete(payload):\n    return dynamo.delete_item(Key=payload[\'Key\'])\n\ndef echo(payload):\n    return payload\n\noperations = {\n    \'create\': create,\n    \'read\': read,\n    \'update\': update,\n    \'delete\': delete,\n    \'echo\': echo,\n}\n\nclass DecimalEncoder(json.JSONEncoder):\n    def default(self, obj):\n        if isinstance(obj, Decimal):\n            return int(obj)\n        return super(DecimalEncoder, self).default(obj)\n\ndef lambda_handler(event, context):\n\n    if "body" in event:\n        event = json.loads(event["body"])\n\n    operation = event[\'operation\']\n    payload = event[\'payload\']\n\n    if operation in operations:\n        result = operations[operation](payload)\n    else:\n        raise ValueError(f\'Unrecognized operation "{operation}"\')\n\n    return {\n        "statusCode": 200,\n        "body": json.dumps(result, cls=DecimalEncoder)\n    }',
             codeLanguage: 'python'
         },
         {
             instruction: `
-                <h3>Step 10: Deploy Function</h3>
-                <p>Click the <strong>Deploy</strong> button.</p>
-                <p>✅ First Lambda function ready.</p>
+                <h3>Step 20: Deploy Lambda Function</h3>
+                <p>Click <strong>Deploy</strong> to save the function.</p>
             `
         },
         {
             instruction: `
-                <h2>PART 3: Create Second Lambda Function</h2>
-                <p>This function will run after the first one.</p>
-                <h3>Step 11: Open Lambda Dashboard Again</h3>
-                <p>At the top left, click <strong>Lambda logo</strong> to return to functions list.</p>
+                <h2>PART 7 — Create API Gateway</h2>
+                <h3>Step 21: Open API Gateway</h3>
+                <ol>
+                    <li>Click the AWS search bar.</li>
+                    <li>Type:</li>
+                </ol>
+            `,
+            code: 'API Gateway',
+            codeLanguage: ''
+        },
+        {
+            instruction: `
+                <ol start="3">
+                    <li>Click <strong>API Gateway</strong>.</li>
+                </ol>
             `
         },
         {
             instruction: `
-                <h3>Step 12: Click Create Function</h3>
+                <h3>Step 22: Create API</h3>
+                <ol>
+                    <li>Click <strong>Create API</strong>.</li>
+                    <li>Choose: <strong>REST API</strong></li>
+                    <li>Click <strong>Build</strong>.</li>
+                </ol>
+            `
+        },
+        {
+            instruction: `
+                <h3>Step 23: Configure API</h3>
+                <p><strong>API Name:</strong></p>
+            `,
+            code: 'LambdaAPI',
+            codeLanguage: ''
+        },
+        {
+            instruction: `
+                <p>Click <strong>Create API</strong>.</p>
+            `
+        },
+        {
+            instruction: `
+                <h2>PART 8 — Create Resource</h2>
+                <h3>Step 24: Create Resource</h3>
+                <ol>
+                    <li>Click <strong>Actions</strong>.</li>
+                    <li>Click <strong>Create Resource</strong>.</li>
+                </ol>
+                <p><strong>Resource name:</strong></p>
+            `,
+            code: 'items',
+            codeLanguage: ''
+        },
+        {
+            instruction: `
+                <p>Enable CORS.</p>
+                <p>Click <strong>Create Resource</strong>.</p>
+            `
+        },
+        {
+            instruction: `
+                <h2>PART 9 — Create POST Method</h2>
+                <h3>Step 25: Add POST Method</h3>
+                <ol>
+                    <li>Select the resource <strong>/items</strong>.</li>
+                    <li>Click <strong>Create Method</strong>.</li>
+                    <li>Select <strong>POST</strong>.</li>
+                </ol>
+            `
+        },
+        {
+            instruction: `
+                <h3>Step 26: Configure Integration</h3>
+                <p><strong>Integration type:</strong> Lambda Function</p>
+                <p><strong>Enable:</strong> Lambda Proxy Integration</p>
+                <p><strong>Lambda name:</strong></p>
+            `,
+            code: 'MyLambdaFunction',
+            codeLanguage: ''
+        },
+        {
+            instruction: `
+                <p>Click <strong>Save</strong>.</p>
+                <p>Confirm the permission popup.</p>
+            `
+        },
+        {
+            instruction: `
+                <h2>PART 10 — Deploy API</h2>
+                <h3>Step 27: Deploy API</h3>
+                <ol>
+                    <li>Click <strong>Actions</strong>.</li>
+                    <li>Click <strong>Deploy API</strong>.</li>
+                </ol>
+                <p><strong>Stage name:</strong></p>
+            `,
+            code: 'prod',
+            codeLanguage: ''
+        },
+        {
+            instruction: `
+                <p>Click <strong>Deploy</strong>.</p>
+            `
+        },
+        {
+            instruction: `
+                <h3>Step 28: Copy API Endpoint</h3>
+                <p>You will see the <strong>Invoke URL</strong>.</p>
+                <p>Example:</p>
+            `,
+            code: 'https://abc123.execute-api.us-east-1.amazonaws.com/prod',
+            codeLanguage: ''
+        },
+        {
+            instruction: `
+                <p>Final API endpoint:</p>
+            `,
+            code: 'https://abc123.execute-api.us-east-1.amazonaws.com/prod/items',
+            codeLanguage: ''
+        },
+        {
+            instruction: `
+                <h2>PART 11 — Test API Using Postman</h2>
+                <h3>Step 29: Open Postman</h3>
+                <p>Open the Postman application on your computer.</p>
+            `
+        },
+        {
+            instruction: `
+                <h3>Step 30: Set Headers</h3>
+            `,
+            code: 'Content-Type: application/json',
+            codeLanguage: ''
+        },
+        {
+            instruction: `
+                <h3>Step 31: Test Create Operation</h3>
+            `,
+            code: '{\n  "operation": "create",\n  "payload": {\n    "Item": {\n      "id": "1234ABCD",\n      "number": 5\n    }\n  }\n}',
+            codeLanguage: 'json'
+        },
+        {
+            instruction: `
+                <h3>Step 32: Test Read Operation</h3>
+            `,
+            code: '{\n  "operation": "read",\n  "payload": {\n    "Key": {\n      "id": "1234ABCD"\n    }\n  }\n}',
+            codeLanguage: 'json'
+        },
+        {
+            instruction: `
+                <h3>Step 33: Test Update Operation</h3>
+            `,
+            code: '{\n  "operation": "update",\n  "payload": {\n    "Key": {"id": "1234ABCD"},\n    "UpdateExpression": "SET #n = :v",\n    "ExpressionAttributeNames": {"#n": "number"},\n    "ExpressionAttributeValues": {":v": 10}\n  }\n}',
+            codeLanguage: 'json'
+        },
+        {
+            instruction: `
+                <h3>Step 34: Test Delete Operation</h3>
+            `,
+            code: '{\n  "operation": "delete",\n  "payload": {\n    "Key": {\n      "id": "1234ABCD"\n    }\n  }\n}',
+            codeLanguage: 'json'
+        },
+        {
+            instruction: `
+                <h2>Result</h2>
+                <p>You have successfully:</p>
+                <ul>
+                    <li>Created IAM Policy and Role</li>
+                    <li>Created DynamoDB table</li>
+                    <li>Created Lambda function</li>
+                    <li>Connected Lambda with API Gateway</li>
+                    <li>Tested CRUD operations using Postman</li>
+                </ul>
+            `
+        }
+    ]
+};
+
+const skill9 = {
+    title: 'Practical 9 — Connect Two Lambda Functions using AWS Step Functions',
+    steps: [
+        {
+            instruction: `
+                <h3>Objective</h3>
+                <p>In this experiment you will create two Lambda functions and connect them using AWS Step Functions so that they execute sequentially.</p>
+            `
+        },
+        {
+            instruction: `
+                <h2>PART 1 — Login to AWS Console</h2>
+                <h3>Step 1: Open AWS Website</h3>
+                <ol>
+                    <li>Open <strong>Google Chrome</strong> on your computer.</li>
+                    <li>In the browser address bar type:</li>
+                </ol>
+            `,
+            code: 'https://aws.amazon.com',
+            codeLanguage: ''
+        },
+        {
+            instruction: `
+                <ol start="3">
+                    <li>Press <strong>Enter</strong>.</li>
+                </ol>
+                <p>The AWS homepage will appear.</p>
+                <ol start="4">
+                    <li>In the top right corner click <strong>Sign In</strong>.</li>
+                    <li>Click <strong>Sign in to Console</strong>.</li>
+                </ol>
+            `
+        },
+        {
+            instruction: `
+                <h3>Step 2: Login using Root User</h3>
+                <ol>
+                    <li>Select <strong>Root user</strong>.</li>
+                    <li>Enter the AWS root email address.</li>
+                    <li>Click <strong>Next</strong>.</li>
+                    <li>Enter the password.</li>
+                    <li>Click <strong>Sign in</strong>.</li>
+                </ol>
+                <p>If Multi-Factor Authentication is enabled:</p>
+                <ol>
+                    <li>Enter the MFA verification code.</li>
+                    <li>Click <strong>Sign in</strong>.</li>
+                </ol>
+                <p>You will now see the <strong>AWS Console Home Page</strong>.</p>
+            `
+        },
+        {
+            instruction: `
+                <h2>PART 2 — Create IAM Role for Step Functions</h2>
+                <h3>Step 3: Open IAM Service</h3>
+                <ol>
+                    <li>At the top of the AWS console click inside the search bar.</li>
+                    <li>Type:</li>
+                </ol>
+            `,
+            code: 'IAM',
+            codeLanguage: ''
+        },
+        {
+            instruction: `
+                <ol start="3">
+                    <li>Click <strong>IAM</strong> from the search results.</li>
+                </ol>
+            `
+        },
+        {
+            instruction: `
+                <h3>Step 4: Open Roles Section</h3>
+                <ol>
+                    <li>In the left menu click <strong>Roles</strong>.</li>
+                    <li>Click <strong>Create role</strong>.</li>
+                </ol>
+            `
+        },
+        {
+            instruction: `
+                <h3>Step 5: Select Trusted Entity</h3>
+                <p>Choose:</p>
+                <p><strong>AWS Service</strong></p>
+                <p>Use case:</p>
+                <p><strong>Lambda</strong></p>
+                <p>Click <strong>Next</strong>.</p>
+            `
+        },
+        {
+            instruction: `
+                <h3>Step 6: Add Permissions</h3>
+                <p>Search for the policy:</p>
+            `,
+            code: 'AWSLambdaBasicExecutionRole',
+            codeLanguage: ''
+        },
+        {
+            instruction: `
+                <p>Select the policy.</p>
+                <p>Click <strong>Next</strong>.</p>
+            `
+        },
+        {
+            instruction: `
+                <h3>Step 7: Configure Role Name</h3>
+                <p>Enter role name:</p>
+            `,
+            code: 'StepFunctionRole',
+            codeLanguage: ''
+        },
+        {
+            instruction: `
+                <p>Click <strong>Create role</strong>.</p>
+                <p>The role is now created successfully.</p>
+            `
+        },
+        {
+            instruction: `
+                <h2>PART 3 — Create First Lambda Function</h2>
+                <h3>Step 8: Open Lambda Service</h3>
+                <p>Open a new browser tab or duplicate the AWS tab.</p>
+                <p>In the new tab:</p>
+                <ol>
+                    <li>Click the search bar.</li>
+                    <li>Type:</li>
+                </ol>
+            `,
+            code: 'Lambda',
+            codeLanguage: ''
+        },
+        {
+            instruction: `
+                <ol start="3">
+                    <li>Click <strong>Lambda</strong>.</li>
+                </ol>
+            `
+        },
+        {
+            instruction: `
+                <h3>Step 9: Create Lambda Function</h3>
+                <ol>
+                    <li>Click <strong>Create function</strong>.</li>
+                    <li>Select <strong>Author from scratch</strong>.</li>
+                </ol>
+            `
+        },
+        {
+            instruction: `
+                <h3>Step 10: Configure Lambda Function</h3>
+                <p><strong>Function name:</strong></p>
+            `,
+            code: 'Fun1',
+            codeLanguage: ''
+        },
+        {
+            instruction: `
+                <p><strong>Runtime:</strong></p>
+            `,
+            code: 'Python 3.x',
+            codeLanguage: ''
+        },
+        {
+            instruction: `
+                <p>Click <strong>Create function</strong>.</p>
+            `
+        },
+        {
+            instruction: `
+                <h3>Step 11: Add Code for Lambda Function</h3>
+                <p>Scroll down to the <strong>Code</strong> section.</p>
+                <p>Delete the default code.</p>
+                <p>Paste the following code:</p>
+            `,
+            code: 'import json\n\ndef lambda_handler(event, context):\n    print("Lambda 1 received:", event)\n\n    result = {\n        "message": "Hello from Lambda 1",\n        "value": event.get("value", 0) + 10\n    }\n\n    return result',
+            codeLanguage: 'python'
+        },
+        {
+            instruction: `
+                <h3>Step 12: Deploy Lambda Function</h3>
+                <p>Click <strong>Deploy</strong>.</p>
+                <p>This saves the Lambda function code.</p>
+            `
+        },
+        {
+            instruction: `
+                <h2>PART 4 — Create Second Lambda Function</h2>
+                <h3>Step 13: Create Another Lambda</h3>
+                <p>Return to the Lambda <strong>Functions</strong> page.</p>
                 <p>Click <strong>Create function</strong> again.</p>
             `
         },
         {
             instruction: `
-                <h3>Step 13: Enter Details</h3>
-                <p>Function name:</p>
+                <h3>Step 14: Configure Second Lambda</h3>
+                <p><strong>Function name:</strong></p>
             `,
-            code: 'SecondLambda',
+            code: 'Fun2',
             codeLanguage: ''
         },
         {
             instruction: `
-                <p>Runtime:</p>
+                <p><strong>Runtime:</strong></p>
             `,
             code: 'Python 3.x',
             codeLanguage: ''
@@ -2867,198 +3329,144 @@ const skill9 = {
         },
         {
             instruction: `
-                <h3>Step 14: Replace Code</h3>
-                <p>Delete existing code and paste:</p>
+                <h3>Step 15: Add Code for Second Lambda</h3>
+                <p>Scroll down to the code editor.</p>
+                <p>Delete the default code.</p>
+                <p>Paste the following code:</p>
             `,
-            code: `def lambda_handler(event, context):
-    return {
-        "statusCode": 200,
-        "body": "Welcome from Second Lambda"
-    }`,
+            code: 'import json\n\ndef lambda_handler(event, context):\n    print("Lambda 2 received:", event)\n\n    final_result = {\n        "final_message": "Processed by Lambda 2",\n        "final_value": event["value"] * 2\n    }\n\n    return final_result',
             codeLanguage: 'python'
         },
         {
             instruction: `
-                <h3>Step 15: Deploy</h3>
+                <h3>Step 16: Deploy Second Lambda</h3>
                 <p>Click <strong>Deploy</strong>.</p>
-                <p>✅ Second Lambda ready.</p>
+                <p>Both Lambda functions are now created.</p>
             `
         },
         {
             instruction: `
-                <h2>PART 4: Open Step Functions Service</h2>
-                <p>Step Functions lets you create workflows.</p>
-                <h3>Step 16: Use Search Bar</h3>
-                <p>Click search bar at top.</p>
-                <p>Type:</p>
+                <h2>PART 5 — Create Step Function Workflow</h2>
+                <h3>Step 17: Open Step Functions Service</h3>
+                <ol>
+                    <li>Open a new browser tab.</li>
+                    <li>In the AWS search bar type:</li>
+                </ol>
             `,
             code: 'Step Functions',
             codeLanguage: ''
         },
         {
             instruction: `
-                <p>Click <strong>AWS Step Functions</strong>.</p>
+                <ol start="3">
+                    <li>Click <strong>Step Functions</strong>.</li>
+                </ol>
             `
         },
         {
             instruction: `
-                <h2>PART 5: Create Workflow (State Machine)</h2>
-                <h3>Step 17: Open State Machines</h3>
-                <p>In left menu click <strong>State machines</strong>.</p>
+                <h3>Step 18: Create State Machine</h3>
+                <ol>
+                    <li>Click <strong>Get Started</strong>.</li>
+                    <li>Select <strong>Create your own workflow</strong>.</li>
+                </ol>
             `
         },
         {
             instruction: `
-                <h3>Step 18: Click Create State Machine</h3>
-                <p>Click <strong>Create state machine</strong>.</p>
-            `
+                <h3>Step 19: Configure State Machine</h3>
+                <p>Enter the name:</p>
+            `,
+            code: 'S1',
+            codeLanguage: ''
         },
         {
             instruction: `
-                <h3>Step 19: Choose Authoring Method</h3>
-                <p>Select:</p>
-                <p>✔ <strong>Write your workflow in code</strong></p>
                 <p>Click <strong>Continue</strong>.</p>
             `
         },
         {
             instruction: `
-                <h3>Step 20: Enter State Machine Name</h3>
-                <p>State machine name:</p>
+                <h3>Step 20: Open Workflow Code Editor</h3>
+                <p>You will see a JSON code editor.</p>
+                <p>Delete the existing code.</p>
+                <p>Paste the following code:</p>
             `,
-            code: 'StateMachine',
-            codeLanguage: ''
-        },
-        {
-            instruction: `
-                <h2>PART 6: Define Workflow Steps</h2>
-                <h3>Step 21: Open Code Editor</h3>
-                <p>You will see a JSON editor.</p>
-                <p>Delete any existing text.</p>
-            `
-        },
-        {
-            instruction: `
-                <h3>Step 22: Paste Workflow Code</h3>
-            `,
-            code: `{
-  "Comment": "Run two Lambda functions one after another",
-  "StartAt": "FirstLambdaState",
-  "States": {
-    "FirstLambdaState": {
-      "Type": "Task",
-      "Resource": "arn:aws:states:::lambda:invoke",
-      "Parameters": {
-        "FunctionName": "FirstLambda"
-      },
-      "Next": "SecondLambdaState"
-    },
-    "SecondLambdaState": {
-      "Type": "Task",
-      "Resource": "arn:aws:states:::lambda:invoke",
-      "Parameters": {
-        "FunctionName": "SecondLambda"
-      },
-      "End": true
-    }
-  }
-}`,
+            code: '{\n  "Comment": "Two Lambda Sequential Execution",\n  "StartAt": "Fun1",\n  "States": {\n    "Fun1": {\n      "Type": "Task",\n      "Resource": "arn:aws:lambda:us-east-1:ACCOUNT_ID:function:Fun1",\n      "Next": "Fun2"\n    },\n    "Fun2": {\n      "Type": "Task",\n      "Resource": "arn:aws:lambda:us-east-1:ACCOUNT_ID:function:Fun2",\n      "End": true\n    }\n  }\n}',
             codeLanguage: 'json'
         },
         {
             instruction: `
-                <h3>Step 23: Continue Setup</h3>
-                <p>Click <strong>Next</strong> or <strong>Continue</strong>.</p>
+                <h3>Step 21: Replace Account ID</h3>
+                <p>You must replace <strong>ACCOUNT_ID</strong> with your AWS account ID.</p>
+                <p>To find your account ID:</p>
+                <ol>
+                    <li>Click your profile name in the top right corner of the AWS console.</li>
+                    <li>Copy the <strong>Account ID</strong>.</li>
+                </ol>
+                <p>Replace <strong>ACCOUNT_ID</strong> in the Step Function code with your actual account ID.</p>
             `
         },
         {
             instruction: `
-                <h3>Step 24: Create Execution Role</h3>
-                <p>Select:</p>
-                <p>✔ <strong>Create new role</strong></p>
-                <p>This gives permission to run Lambda.</p>
+                <h3>Step 22: Create State Machine</h3>
+                <p>After updating the code click:</p>
+                <p><strong>Create</strong></p>
+                <p>Then click <strong>Confirm</strong>.</p>
+                <p>Your Step Function state machine will be created.</p>
             `
         },
         {
             instruction: `
-                <h3>Step 25: Create State Machine</h3>
-                <p>Click <strong>Create state machine</strong>.</p>
-                <p>Wait a few seconds.</p>
-                <p>✅ Workflow created.</p>
+                <h2>PART 6 — Execute the Workflow</h2>
+                <h3>Step 23: Start Execution</h3>
+                <ol>
+                    <li>Click <strong>Start Execution</strong>.</li>
+                </ol>
             `
         },
         {
             instruction: `
-                <h2>PART 7: Run the Workflow</h2>
-                <h3>Step 26: Start Execution</h3>
-                <p>Click <strong>Start execution</strong>.</p>
-            `
-        },
-        {
-            instruction: `
-                <h3>Step 27: Name Execution</h3>
-                <p>Execution name:</p>
+                <h3>Step 24: Provide Input</h3>
+                <p>Paste the following JSON input:</p>
             `,
-            code: 'TestExecution1',
-            codeLanguage: ''
+            code: '{\n  "value": 5\n}',
+            codeLanguage: 'json'
         },
         {
             instruction: `
-                <p>Click <strong>Start execution</strong>.</p>
+                <h3>Step 25: Start Execution</h3>
+                <p>Click <strong>Start Execution</strong>.</p>
             `
         },
         {
             instruction: `
-                <h2>PART 8: Watch Workflow Execution</h2>
-                <h3>Step 28: Observe Graph View</h3>
-                <p>You will see a flow diagram.</p>
-                <p><strong>FirstLambda → SecondLambda</strong></p>
-                <p>Boxes turn green when successful.</p>
+                <h2>PART 7 — View Output</h2>
+                <p>The Step Function will run both Lambda functions sequentially.</p>
+                <p>Execution flow:</p>
+                <p><strong>Fun1 → Fun2</strong></p>
+                <p>Lambda 1 will add 10 to the value.</p>
+                <p>Lambda 2 will multiply the value by 2.</p>
+                <p>Example output:</p>
+                <ul>
+                    <li>Input value = 5</li>
+                    <li>After Lambda1 = 15</li>
+                    <li>After Lambda2 = 30</li>
+                </ul>
+                <p>You will see the final result displayed in the execution output.</p>
             `
         },
         {
             instruction: `
-                <h3>Step 29: Scroll Down to Table View</h3>
-                <p>Scroll down.</p>
-                <p>You will see:</p>
-                <p>✔ FirstLambda executed</p>
-                <p>✔ SecondLambda executed</p>
-                <p>✔ Status: Succeeded</p>
-            `
-        },
-        {
-            instruction: `
-                <h2>PART 9: View Output Messages</h2>
-                <h3>Step 30: Click FirstLambdaState</h3>
-                <p>You will see output:</p>
-            `,
-            code: 'Hello from First Lambda',
-            codeLanguage: ''
-        },
-        {
-            instruction: `
-                <h3>Step 31: Click SecondLambdaState</h3>
-                <p>You will see:</p>
-            `,
-            code: 'Welcome from Second Lambda',
-            codeLanguage: ''
-        },
-        {
-            instruction: `
-                <h2>FINAL RESULT</h2>
-                <p>✔ Two Lambda functions created</p>
-                <p>✔ Step Function workflow created</p>
-                <p>✔ Functions executed sequentially</p>
-                <p>✔ Execution results visible</p>
-                <p>✔ Workflow automation successful</p>
-            `
-        },
-        {
-            instruction: `
-                <h3>WHY THIS IS USEFUL</h3>
-                <p>✔ Automates multi-step processes</p>
-                <p>✔ Used in real-world workflows</p>
-                <p>✔ Provides visual monitoring</p>
+                <h2>Result</h2>
+                <p>You have successfully:</p>
+                <ul>
+                    <li>Created two Lambda functions</li>
+                    <li>Created a Step Function workflow</li>
+                    <li>Connected both Lambda functions</li>
+                    <li>Executed the workflow with input data</li>
+                    <li>Observed the output after sequential execution</li>
+                </ul>
             `
         }
     ]
@@ -3216,14 +3624,14 @@ function initializeContentSearch() {
             
             uniqueResults.forEach(result => {
                 html += `<div class="nav-search-result-item" data-skill="${result.skillNum}">`;
-                html += `<div class="nav-search-result-title">Skill ${result.skillNum}: ${result.title}</div>`;
+                html += `<div class="nav-search-result-title">Practical ${result.skillNum}: ${result.title}</div>`;
                 
                 if (result.snippet) {
                     html += `<div class="nav-search-result-snippet">${result.snippet}</div>`;
                 } else if (result.code) {
                     html += `<div class="nav-search-result-code">${result.code}</div>`;
                 } else if (result.match === 'title') {
-                    html += `<div class="nav-search-result-meta">Matches skill title</div>`;
+                    html += `<div class="nav-search-result-meta">Matches practical title</div>`;
                 }
                 
                 html += `</div>`;
@@ -3332,7 +3740,7 @@ function renderSkillContent(skill) {
 function updateBreadcrumb(skillNumber) {
     const breadcrumbCurrent = document.getElementById('breadcrumbCurrent');
     if (breadcrumbCurrent) {
-        breadcrumbCurrent.textContent = `Skill ${skillNumber}`;
+        breadcrumbCurrent.textContent = `Practical ${skillNumber}`;
     }
 }
 
